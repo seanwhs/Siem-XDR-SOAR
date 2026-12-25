@@ -1,0 +1,73 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            website/package-lock.json
+
+      # 1. Build the reference application (TriadLab) and embed its bundle
+      - name: Build TriadLab (app/) and test
+        run: |
+          cd app
+          npm ci
+          npm test
+          npm run build
+          rm -rf ../website/public/app
+          mkdir -p ../website/public/app
+          cp -r dist/* ../website/public/app/
+
+      # 2. Ship the downloadable PDFs with the site
+      - name: Stage downloadable artifacts
+        run: |
+          mkdir -p website/public/downloads
+          cp books/*.pdf website/public/downloads/
+          cp training/*.pdf website/public/downloads/
+
+      # 3. Build the portal with the repository-scoped base path
+      - name: Build portal (website/)
+        run: |
+          cd website
+          npm ci
+          npm run build
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+
+      - name: SPA fallback check
+        run: test -f website/dist/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

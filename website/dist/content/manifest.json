@@ -1,0 +1,69 @@
+{
+  "docs": [
+    {
+      "id": "main-book",
+      "title": "Main Book — SIEM–XDR–SOAR Triad Masterclass",
+      "file": "/content/main-book.json",
+      "kind": "book"
+    },
+    {
+      "id": "workbook",
+      "title": "Companion Workbook",
+      "file": "/content/workbook.json",
+      "kind": "workbook"
+    },
+    {
+      "id": "student-guide",
+      "title": "Student Guide",
+      "file": "/content/student-guide.json",
+      "kind": "guide"
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "part-00-introduction",
+      "title": "part-00-introduction",
+      "file": "/content/tutorials/part-00-introduction.md"
+    },
+    {
+      "id": "part-01-project-skeleton",
+      "title": "part-01-project-skeleton",
+      "file": "/content/tutorials/part-01-project-skeleton.md"
+    },
+    {
+      "id": "part-02-telemetry-normalization",
+      "title": "part-02-telemetry-normalization",
+      "file": "/content/tutorials/part-02-telemetry-normalization.md"
+    },
+    {
+      "id": "part-03-detection-engine",
+      "title": "part-03-detection-engine",
+      "file": "/content/tutorials/part-03-detection-engine.md"
+    },
+    {
+      "id": "part-04-correlation-entity-risk",
+      "title": "part-04-correlation-entity-risk",
+      "file": "/content/tutorials/part-04-correlation-entity-risk.md"
+    },
+    {
+      "id": "part-05-cases-evidence",
+      "title": "part-05-cases-evidence",
+      "file": "/content/tutorials/part-05-cases-evidence.md"
+    },
+    {
+      "id": "part-06-soar-playbooks-policy",
+      "title": "part-06-soar-playbooks-policy",
+      "file": "/content/tutorials/part-06-soar-playbooks-policy.md"
+    },
+    {
+      "id": "part-07-metrics-pipeline",
+      "title": "part-07-metrics-pipeline",
+      "file": "/content/tutorials/part-07-metrics-pipeline.md"
+    },
+    {
+      "id": "part-08-build-embed-deploy",
+      "title": "part-08-build-embed-deploy",
+      "file": "/content/tutorials/part-08-build-embed-deploy.md"
+    }
+  ]
+}

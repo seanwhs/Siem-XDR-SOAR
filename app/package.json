@@ -1,0 +1,27 @@
+{
+  "name": "triadlab",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TriadLab - the SIEM-XDR-SOAR reference application for the Triad Masterclass. A fully client-side SOC decision-fabric simulator.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "typescript": "~5.9.0",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.0"
+  }
+}

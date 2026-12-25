@@ -1,0 +1,3061 @@
+{
+ "doc": "workbook",
+ "chapters": [
+  {
+   "id": "how-to-use-this-workbook",
+   "title": "How to Use This Workbook",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "This workbook is the hands-on half of the SIEM–XDR–SOAR Triad Masterclass. Each lab pairs with one module of the Main Book and one tutorial part of the TriadLab build. Labs are designed to run entirely against ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "TriadLab",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — the FOSS, client-side reference application in the ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "app/",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " directory of the repository — so every exercise is reproducible offline, with no vendor account, no cloud spend, and no security risk. Prerequisites are stated as machine-readable badges so facilitators can check readiness in seconds.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Work through labs in order the first time; afterwards, each lab stands alone. Every lab ends with self-check questions whose answers appear in the Answer Key at the end of this workbook — attempt them before looking. Figures, rates, and scores used in tasks are illustrative modeling parameters of the simulator, not measurements from real environments, and nothing in a lab is operational security advice.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Where a lab step says ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "record",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": ", write into the worksheet table provided; the worksheets are the graded artifacts. Rubrics describe what a facilitator looks for; they are also honest self-assessment tools.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Badges:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "[PREREQ: M1]",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " means read (or attend) Module 1 first. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "[TRIADLAB]",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " means the lab runs the simulator. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "[NO-TRIADLAB]",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " means paper/architecture work only.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "hr"
+    }
+   ]
+  },
+  {
+   "id": "lab-1-draw-your-decision-system-prereq-m1-no-triadlab",
+   "title": "Lab 1 — Draw Your Decision System `[PREREQ: M1]` `[NO-TRIADLAB]`",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Objective:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Internalize the triad-as-system model by drawing it for an organization you know (real or the case study below). ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Time:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " 45 minutes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Case study (illustrative):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Merlion Bank operates one data center, two cloud accounts, 4,000 endpoints, an outsourced SOC of 12 analysts, EDR on 90% of endpoints, a SIEM fed by 40 sources, and a SOAR used only for enrichment lookups.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Tasks:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "ordered",
+     "items": [
+      {
+       "num": "1",
+       "runs": [
+        {
+         "text": "Draw the five planes for Merlion Bank and place every named capability in a plane. Mark each plane as owned, shared, or unowned.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "2",
+       "runs": [
+        {
+         "text": "Draw the feedback loop arrows: what telemetry does each containment action produce? Where do false positives return into the system? What is missing?",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "3",
+       "runs": [
+        {
+         "text": "Answer the eight questions from Module 1.4 for Merlion Bank in one sentence each; mark the three you cannot answer with confidence.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "4",
+       "runs": [
+        {
+         "text": "Write a 100-word recommendation: the single highest-value next step and why.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Worksheet — plane ownership:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Plane",
+       "Capability examples placed here",
+       "Owner? (owned/shared/unowned)"
+      ],
+      [
+       "Telemetry",
+       "",
+       ""
+      ],
+      [
+       "Data",
+       "",
+       ""
+      ],
+      [
+       "Detection",
+       "",
+       ""
+      ],
+      [
+       "Response",
+       "",
+       ""
+      ],
+      [
+       "Knowledge & Governance",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Rubric:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Full credit requires all five planes populated, at least two feedback arrows identified as missing, and a recommendation that references a named engineering gap rather than a product purchase.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "hr"
+    }
+   ]
+  },
+  {
+   "id": "lab-2-write-two-collection-contracts-prereq-m2-triadlab",
+   "title": "Lab 2 — Write Two Collection Contracts `[PREREQ: M2]` `[TRIADLAB]`",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Objective:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Author collection contracts at Tier-1 quality for one identity source and one endpoint source, then verify TriadLab's bundled simulator honors them. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Time:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " 60 minutes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Tasks:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "ordered",
+     "items": [
+      {
+       "num": "1",
+       "runs": [
+        {
+         "text": "Using the Module 2.3 template, write a full contract for ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "idp-x",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " (authentication events) and ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "edr-y",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " (process creation events) for Merlion Bank. Include backpressure behavior and failure alerting — these two rows are where most real contracts are silent.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "2",
+       "runs": [
+        {
+         "text": "In TriadLab, open the Sources view. For each simulated source, compare the contract you wrote against what the simulator emits: rate, required fields, transport. Record three differences.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "3",
+       "runs": [
+        {
+         "text": "Run scenario ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "collector-outage",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " and record: which SLO fires first, within how many simulated minutes, and what the alert says.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "4",
+       "runs": [
+        {
+         "text": "Propose one new telemetry-health detection for Merlion Bank in Sigma-style pseudo-YAML (logsource, selection, condition, level, falsepositives).",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Worksheet — SLO draft (fill and justify each row):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Metric",
+       "Your objective",
+       "Justification for Merlion Bank"
+      ],
+      [
+       "Source availability",
+       "",
+       ""
+      ],
+      [
+       "Delivery latency p95",
+       "",
+       ""
+      ],
+      [
+       "Required-field completeness",
+       "",
+       ""
+      ],
+      [
+       "Clock skew",
+       "",
+       ""
+      ],
+      [
+       "Parser failure rate",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Rubric:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Contracts complete (all 13 rows), SLOs justified against the case study rather than copied, health detection includes falsepositives and level.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "hr"
+    }
+   ]
+  },
+  {
+   "id": "lab-3-normalize-three-events-prereq-m3-triadlab",
+   "title": "Lab 3 — Normalize Three Events `[PREREQ: M3]` `[TRIADLAB]`",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Objective:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Practice the layered schema strategy: preserve raw, normalize semantics, map to OCSF, test with golden events. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Time:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " 75 minutes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Tasks:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "ordered",
+     "items": [
+      {
+       "num": "1",
+       "runs": [
+        {
+         "text": "TriadLab's Events view shows raw vendor events. Choose three events from three different classes (Authentication, Process Activity, Network Activity). For each, fill the mapping worksheet below.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "2",
+       "runs": [
+        {
+         "text": "Write the normalized JSON for each event in OCSF-flavored form (as in Module 3.2), keeping the ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "raw",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " block.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "3",
+       "runs": [
+        {
+         "text": "Identify, for each event: one field the vendor spelling hides, and one semantic field missing from your canonical model.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "4",
+       "runs": [
+        {
+         "text": "Write one golden-event test assertion per event: \"given this raw event, normalization MUST produce field X = value Y.\" Compare with TriadLab's own tests (",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "app/src/engine/normalize.test.ts",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": ").",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "5",
+       "runs": [
+        {
+         "text": "Run scenario ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "schema-drift",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": ". Record what breaks, what silently degrades, and which data-quality event fires.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Worksheet — mapping table:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Vendor field",
+       "Canonical field",
+       "OCSF attribute",
+       "Transform needed",
+       "Missing in canonical?"
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Rubric:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Raw blocks preserved; mapping table complete for all three events; the schema-drift observation names ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "why",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " parser errors stayed flat while completeness collapsed.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "hr"
+    }
+   ]
+  },
+  {
+   "id": "lab-4-investigate-like-an-analyst-prereq-m4-triadlab",
+   "title": "Lab 4 — Investigate Like an Analyst `[PREREQ: M4]` `[TRIADLAB]`",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Objective:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Run the five-step analyst workflow (frame, query, pivot, timeline, capture) on a simulated incident. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Time:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " 90 minutes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Tasks:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "ordered",
+     "items": [
+      {
+       "num": "1",
+       "runs": [
+        {
+         "text": "Load scenario ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "leaked-key",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " and read only the case title. Frame three investigation questions in entity/behavior terms before touching the event stream.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "2",
+       "runs": [
+        {
+         "text": "Execute each question as a query against TriadLab's event stream (search bar accepts field filters like ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "actor.user.name:j.ng",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": "). Record query and hit count.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "3",
+       "runs": [
+        {
+         "text": "Pivot: from your strongest hit, follow one entity (user, IP, or key ID) and record where it leads.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "4",
+       "runs": [
+        {
+         "text": "Build a timeline of at least six events with event-time ordering; mark the moment you would say \"this is an incident.\"",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "5",
+       "runs": [
+        {
+         "text": "Capture: open a case, attach your queries and timeline as evidence, and write the 80-word narrative.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "6",
+       "runs": [
+        {
+         "text": "Reflection: which step consumed the most time, and which pipeline capability (Module 4.2) would have cut it?",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Worksheet — investigation log:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Step",
+       "Question / action",
+       "Query or pivot used",
+       "Result"
+      ],
+      [
+       "Frame",
+       "",
+       "—",
+       ""
+      ],
+      [
+       "Query",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Pivot",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Timeline",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Capture",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Rubric:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Questions framed before querying (facilitator checks order), timeline uses event time, narrative names ATT&CK-relevant behavior without jargon dumps.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab-5-author-and-test-a-sigma-rule-prereq-m5-triadlab",
+   "title": "Lab 5 — Author and Test a Sigma Rule `[PREREQ: M5]` `[TRIADLAB]`",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Objective:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Author a complete Sigma-style detection with metadata, tests, and response guidance, and promote it through shadow → canary → production in TriadLab. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Time:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " 90 minutes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Tasks:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "ordered",
+     "items": [
+      {
+       "num": "1",
+       "runs": [
+        {
+         "text": "Write a Sigma rule for the behavior \"PowerShell invoked with an encoded command from a non-administrative service account\" using the Module 5.2 anatomy (title, id, status, description, tags, logsource, detection with modifiers, condition, falsepositives, level).",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "2",
+       "runs": [
+        {
+         "text": "Compile it in TriadLab's Rule Editor and run it in ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "shadow mode",
+         "bold": true,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": " against the last 7 simulated days. Record: would-be firings, entities hit, obvious false positives.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "3",
+       "runs": [
+        {
+         "text": "Write three test fixtures: one true positive (from scenario ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "obfuscated-ps",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": "), one benign (scheduled automation job), one boundary (encoded command ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "from",
+         "bold": false,
+         "italic": true,
+         "code": false
+        },
+        {
+         "text": " an admin workstation). Save them as the rule's regression corpus.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "4",
+       "runs": [
+        {
+         "text": "Add response guidance: what the alert means, first two analysis steps, enrichment to gather, containment options with blast radius (Module 10 classes).",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "5",
+       "runs": [
+        {
+         "text": "Promote to canary on 10% of simulated endpoints, then production. Record fire rate and FP rate at each stage.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "6",
+       "runs": [
+        {
+         "text": "Run scenario ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "casing-drift",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " and observe your rule: does your corpus catch the regression? If not, fix the fixture, not the rule.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Rubric:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Rule has all metadata fields; shadow results recorded before promotion; corpus contains all three fixture classes; response guidance names blast-radius class; regression observation is explained.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "hr"
+    }
+   ]
+  },
+  {
+   "id": "lab-6-build-an-evidence-chain-prereq-m6-triadlab",
+   "title": "Lab 6 — Build an Evidence Chain `[PREREQ: M6]` `[TRIADLAB]`",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Objective:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Convert one ATT&CK technique from checkbox coverage to verified evidence-chain coverage. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Time:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " 60 minutes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Tasks:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "ordered",
+     "items": [
+      {
+       "num": "1",
+       "runs": [
+        {
+         "text": "Pick technique T1078.004 (Valid Accounts: Cloud Accounts) for Merlion Bank.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "2",
+       "runs": [
+        {
+         "text": "Fill the evidence-chain worksheet row by row; for any broken link, write the named gap and owner.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "3",
+       "runs": [
+        {
+         "text": "In TriadLab, run scenario ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "cloud-key-creation",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " as your emulation step; trace the generated telemetry through parser → detection → finding → case → playbook decision. Record each link's status.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "4",
+       "runs": [
+        {
+         "text": "Write the verified-coverage row for your catalog: technique, strategy, data components, telemetry, analytic, test event, finding, response path — each with a boolean and a timestamp.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "5",
+       "runs": [
+        {
+         "text": "Compute both coverage numbers for a 5-technique subset (tagged vs verified) and explain the delta in one paragraph.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Worksheet — evidence chain:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Chain link",
+       "Present?",
+       "Evidence (rule/test/case ID)",
+       "Gap + owner"
+      ],
+      [
+       "Detection strategy",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Analytic",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Data component",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Telemetry source",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Parser/normalization",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Detection execution",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Test event",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Finding generated",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Response path verified",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Rubric:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Every gap has an owner role (not a person's mood), verified coverage is computed with the formula from Module 6.3, and the delta paragraph names at least one non-rule gap.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "hr"
+    }
+   ]
+  },
+  {
+   "id": "lab-7-correlate-and-score-an-entity-prereq-m7-triadlab",
+   "title": "Lab 7 — Correlate and Score an Entity `[PREREQ: M7]` `[TRIADLAB]`",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Objective:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Turn weak signals into a narrative and compute an explainable entity risk score with decay and deduplication. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Time:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " 90 minutes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Tasks:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "ordered",
+     "items": [
+      {
+       "num": "1",
+       "runs": [
+        {
+         "text": "Run scenario ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "ato-chain",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " (account takeover chain). List the five weak signals with timestamps.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "2",
+       "runs": [
+        {
+         "text": "Group them into incidents (correlations) using TriadLab's correlation view; record which alerts cluster and why.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "3",
+       "runs": [
+        {
+         "text": "Compute the entity risk score for the compromised account using the Module 7.4 pattern: component scores (use the simulator's shown values), decay (τ = 30 simulated minutes), context multiplier (asset tier 1, privileged role). Show your arithmetic.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "4",
+       "runs": [
+        {
+         "text": "Toggle the ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "dedupeCorrelated",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " flag off and on; record both scores and explain the double-counting you observed.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "5",
+       "runs": [
+        {
+         "text": "Write the explainability line an analyst would see: \"Score 74 because …\" — one sentence per component, no opaque numbers.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Rubric:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Arithmetic shown step by step (facilitator recomputes), deduplication effect quantified, explainability line avoids unexplained magnitudes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "hr"
+    }
+   ]
+  },
+  {
+   "id": "lab-8-build-a-case-prereq-m8-triadlab",
+   "title": "Lab 8 — Build a Case `[PREREQ: M8]` `[TRIADLAB]`",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Objective:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Produce a complete structured case with timeline, evidence, actions, approvals, and lessons learned. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Time:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " 75 minutes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Tasks:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "ordered",
+     "items": [
+      {
+       "num": "1",
+       "runs": [
+        {
+         "text": "From Lab 7's narrative, create a case in TriadLab; fill all fourteen fields from Module 8.1. Leave nothing blank — use \"none observed\" where a field legitimately has no value.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "2",
+       "runs": [
+        {
+         "text": "Record severity and confidence separately, with one sentence of justification each.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "3",
+       "runs": [
+        {
+         "text": "Execute the credential-theft flow (Module 8.4) inside the case: record each action with its class (A–D) and its observed-state verification.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "4",
+       "runs": [
+        {
+         "text": "Write two rejection reasons for false-positive alerts in the same case (triage discipline).",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "5",
+       "runs": [
+        {
+         "text": "Close the case with lessons learned: one detection improvement, one playbook improvement, one telemetry improvement.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "6",
+       "runs": [
+        {
+         "text": "Export the case JSON and verify the evidence hash chain validates.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Rubric:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " All fields present (empty fields fail), classes correct, two written rejection reasons, three lessons each targeting a different plane.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab-9-design-a-safe-playbook-prereq-m9-triadlab",
+   "title": "Lab 9 — Design a Safe Playbook `[PREREQ: M9]` `[TRIADLAB]`",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Objective:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Design a playbook with preconditions, idempotency, approval gates, and chaos tests; observe the difference in TriadLab. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Time:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " 90 minutes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Tasks:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "ordered",
+     "items": [
+      {
+       "num": "1",
+       "runs": [
+        {
+         "text": "In the Playbook Designer, open the bundled ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "cred-theft",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " playbook (JSON state machine). Annotate each state with its Module 9.2 safety property (preconditions, authorization, blast radius, rollback, verification, timeout, escalation).",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "2",
+       "runs": [
+        {
+         "text": "Modify it: add an approval gate for revoking sessions of any ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "role:executive",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " user. Run scenario ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "ato-chain",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " and record where the playbook pauses and what the approver sees.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "3",
+       "runs": [
+        {
+         "text": "Idempotency drill: replay the same alert three times with idempotency off, then on; record the action ledger in both runs (execution IDs, ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "already-applied",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " results).",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "4",
+       "runs": [
+        {
+         "text": "Write the idempotency key formula for the disable-account action and defend it in one sentence.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "5",
+       "runs": [
+        {
+         "text": "Chaos-test: run the connector-failure fault (",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "api-timeout",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": ") against your modified playbook. Record behavior with and without retry policy; identify the state after timeout (it should be ESCALATED, never RESOLVED).",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "6",
+       "runs": [
+        {
+         "text": "Write the safety budget for your playbook: max actions/min, max targets, max concurrency, max blast radius, max retries, max runtime.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Rubric:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Annotation covers all seven properties; approval pause observed at the right state; both ledger tables complete; timeout lands in ESCALATED; safety budget has all six numbers.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "hr"
+    }
+   ]
+  },
+  {
+   "id": "lab-10-author-response-policy-prereq-m10-triadlab",
+   "title": "Lab 10 — Author Response Policy `[PREREQ: M10]` `[TRIADLAB]`",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Objective:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Write policy-as-code that governs two actions, then verify decisions and provenance. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Time:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " 60 minutes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Tasks:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "ordered",
+     "items": [
+      {
+       "num": "1",
+       "runs": [
+        {
+         "text": "Classify these actions into Classes A–D and blast radii B0–B4 (justify each in half a sentence): revoke sessions; delete S3 bucket; lookup IP reputation; isolate kiosk; rotate API-key secret; disable service account.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "2",
+       "runs": [
+        {
+         "text": "Author two policy rules in TriadLab's Policy Editor (YAML, Module 10.4 format): one allowing conditional auto-isolation of non-critical endpoints at confidence ≥ 0.85; one requiring two-person approval for Class-D actions at blast radius ≥ B3.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "3",
+       "runs": [
+        {
+         "text": "Run scenario ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "ransomware-campaign",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " and record every decision: rule ID matched, inputs (confidence, tier, role), result (allow/deny/approval), and rollback path.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "4",
+       "runs": [
+        {
+         "text": "Locate the provenance records for two decisions and list all ten fields present (Module 10.5).",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "5",
+       "runs": [
+        {
+         "text": "Break test: set ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "min_confidence",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " to 0.95 and rerun. Record how many previously-automated decisions became approvals, and whether any became ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "denials",
+         "bold": false,
+         "italic": true,
+         "code": false
+        },
+        {
+         "text": ".",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Rubric:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Classifications defensible; both rules syntactically valid and exercised by the scenario; provenance fields enumerated from real records, not memory; break-test quantified.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "hr"
+    }
+   ]
+  },
+  {
+   "id": "lab-11-break-the-stack-safely-prereq-m11-triadlab",
+   "title": "Lab 11 — Break the Stack (Safely) `[PREREQ: M11]` `[TRIADLAB]`",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Objective:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Exercise degradation modes and flooding defenses in the simulator; write the break-glass note. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Time:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " 75 minutes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Tasks:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "ordered",
+     "items": [
+      {
+       "num": "1",
+       "runs": [
+        {
+         "text": "Run scenario ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "alert-flood",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " with circuit breakers off; record queue depth, drop counters, and which SLO alerts fired.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "2",
+       "runs": [
+        {
+         "text": "Re-run with per-source quotas and tiered lanes on; compare. Write the three-line difference as a changelog entry a data engineer could act on.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "3",
+       "runs": [
+        {
+         "text": "Run the ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "soar-outage",
+         "bold": false,
+         "italic": false,
+         "code": true
+        },
+        {
+         "text": " fault: record what the manual fallback procedure must cover (which automation disappears, which decisions become manual).",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "4",
+       "runs": [
+        {
+         "text": "Draft the break-glass runbook entry: authentication required, authorization required, logging expectation, review expectation (Module 11's standard).",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "5",
+       "runs": [
+        {
+         "text": "Write the autonomy mapping (Full/Conditional/Approval/Manual) for six AI-assisted actions (Module 11.5) and defend two of them in a sentence.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Rubric:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Both flood runs recorded with numbers; fallback list names specific playbooks; break-glass entry covers all four requirements; autonomy mapping complete with justifications.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "hr"
+    }
+   ]
+  },
+  {
+   "id": "lab-12-score-your-soc-prereq-m12-triadlab-no-triadlab",
+   "title": "Lab 12 — Score Your SOC `[PREREQ: M12]` `[TRIADLAB]` `[NO-TRIADLAB]`",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Objective:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Produce a balanced scorecard and a maturity-aligned roadmap for Merlion Bank. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Time:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " 90 minutes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Tasks:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "ordered",
+     "items": [
+      {
+       "num": "1",
+       "runs": [
+        {
+         "text": "From TriadLab's Metrics view (sample data), record: MTTD, MTTR, detection efficacy, FP rate, automation success rate, and one reliability metric. Mark each as ",
+         "bold": false,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": "illustrative",
+         "bold": false,
+         "italic": true,
+         "code": false
+        },
+        {
+         "text": ".",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "2",
+       "runs": [
+        {
+         "text": "Fill the six-dimension scorecard (visibility, detection, response, reliability, resilience, business outcomes) for Merlion Bank: one metric, one target, one owner per dimension.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "3",
+       "runs": [
+        {
+         "text": "Locate Merlion Bank on the maturity model with evidence (one sentence per criterion at its current level).",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "4",
+       "runs": [
+        {
+         "text": "Choose the Phase (1–6) that matches your maturity finding; write the first five backlog items for that phase with owner roles.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "5",
+       "runs": [
+        {
+         "text": "Anti-pattern audit: check Merlion Bank against the Module 12.2 table; you should find at least two live anti-patterns — name them and the discipline each violates.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "6",
+       "runs": [
+        {
+         "text": "Close with the north star sentence, customized to Merlion Bank with one measurable target.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Rubric:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Scorecard complete (6×4 cells), maturity finding uses evidence, backlog items have owner roles and phase alignment, anti-patterns correctly mapped to disciplines.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "architecture-worksheets",
+   "title": "Architecture Worksheets",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "These three worksheets are the reusable templates referenced by the labs. Copy them per engagement; keep completed copies with the case or project documentation.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "Worksheet A — Collection Contract (per source)"
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Attribute",
+       "Value"
+      ],
+      [
+       "Source name / owner",
+       ""
+      ],
+      [
+       "Event type / classes",
+       ""
+      ],
+      [
+       "Transport (agent/syslog/API/stream)",
+       ""
+      ],
+      [
+       "Expected rate (EPS, peak/mean)",
+       ""
+      ],
+      [
+       "Required fields (canonical)",
+       ""
+      ],
+      [
+       "Time synchronization requirement",
+       ""
+      ],
+      [
+       "Integrity guarantees (TLS, signing)",
+       ""
+      ],
+      [
+       "Retention (hot/warm/cold, days)",
+       ""
+      ],
+      [
+       "Criticality tier (1–5)",
+       ""
+      ],
+      [
+       "Failure alert (target, threshold, runbook link)",
+       ""
+      ],
+      [
+       "Backpressure behavior (queue/spool/drop-by-policy)",
+       ""
+      ],
+      [
+       "Privacy classification",
+       ""
+      ],
+      [
+       "Golden-event test reference",
+       ""
+      ]
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "Worksheet B — Detection Specification (per rule)"
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Field",
+       "Value"
+      ],
+      [
+       "Rule ID / version",
+       ""
+      ],
+      [
+       "Owner (role)",
+       ""
+      ],
+      [
+       "Threat hypothesis",
+       ""
+      ],
+      [
+       "ATT&CK technique(s)",
+       ""
+      ],
+      [
+       "Required data components",
+       ""
+      ],
+      [
+       "Telemetry source(s)",
+       ""
+      ],
+      [
+       "Log source (Sigma)",
+       ""
+      ],
+      [
+       "Detection logic summary",
+       ""
+      ],
+      [
+       "Severity / Confidence",
+       ""
+      ],
+      [
+       "Expected false positives",
+       ""
+      ],
+      [
+       "Suppression criteria",
+       ""
+      ],
+      [
+       "Test corpus (TP/benign/boundary)",
+       ""
+      ],
+      [
+       "Response guidance (first steps, containment, escalation)",
+       ""
+      ],
+      [
+       "Last reviewed / next review",
+       ""
+      ]
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "Worksheet C — Playbook Safety Envelope (per playbook)"
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Field",
+       "Value"
+      ],
+      [
+       "Playbook ID / version",
+       ""
+      ],
+      [
+       "Trigger (detection/case/manual)",
+       ""
+      ],
+      [
+       "Preconditions",
+       ""
+      ],
+      [
+       "Steps and action classes (A–D)",
+       ""
+      ],
+      [
+       "Blast radius (max B0–B4)",
+       ""
+      ],
+      [
+       "Approval gates (who, when)",
+       ""
+      ],
+      [
+       "Idempotency keys (formula per action)",
+       ""
+      ],
+      [
+       "Rollback paths",
+       ""
+      ],
+      [
+       "Verification method and timeout",
+       ""
+      ],
+      [
+       "Escalation path",
+       ""
+      ],
+      [
+       "Safety budget (actions/min, targets, concurrency, retries, runtime)",
+       ""
+      ],
+      [
+       "Chaos tests executed (list + date)",
+       ""
+      ],
+      [
+       "Last dry run / next dry run",
+       ""
+      ]
+     ]
+    },
+    {
+     "kind": "hr"
+    }
+   ]
+  },
+  {
+   "id": "answer-key",
+   "title": "Answer Key",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Lab 2 — SLO justification (guidance):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Strong answers tie numbers to the case study: Merlion Bank is a regulated bank, so Tier-1 identity telemetry justifies availability > 99.5%, p95 latency < 60s, completeness > 98%, skew < 30s, parser failure < 0.5%. Weaker answers copy the table without linking to regulatory or detection needs.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Lab 3 — Schema-drift observation (expected):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Parser errors stay flat because the parser succeeds with missing fields; ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "required-field completeness",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " collapses; the data-quality event ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "missing-required-field",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " fires; impossible-travel detection goes quiet because it matches on ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "src_endpoint.ip",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": ". Silent degradation, not noisy failure — which is why completeness is an SLO and not a debug stat.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Lab 4 — Investigation (model answers):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Framed questions e.g. \"Which authentication events preceded the key creation?\" (",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "class_uid:3002 actor.user.name:j.ng",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": "), \"What did the leaked key access?\" (",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "actor:user.uid:svc-deploy",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": "), \"From where?\" (",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "src_endpoint.ip",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " histogram). The incident moment is typically the ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "successful",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " authentication followed by key creation from an unfamiliar ASN — event time, not discovery time. The step that consumed most time is usually Pivot; the pipeline capability that fixes it is enrichment (asset/identity context attached at ingest — Module 4.2).",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Lab 5 — Rule and regression (model):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " The rule compiles with ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "CommandLine|contains|re",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " (case-insensitive) or explicit casing variants; the boundary fixture (admin workstation encoded command) is what the ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "casing-drift",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " scenario kills in weak corpora. A corpus that passes after drift uses case-normalized assertions, proving the fixtures — not the rule — were the weak link. Shadow mode should show service-account FPs from deployment tooling; suppression criteria or an explicit ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "not from:svc-deploy",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " exclusion belongs in the rule or suppression list, with the FP documented.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Lab 6 — Coverage delta (model):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " For the 5-technique subset, tagged coverage is typically 5/5 while verified coverage is 2–3/5; the delta comes from broken telemetry links (dead source), untested detection (no test event), and unverified response path (playbook never executed end-to-end). The paragraph should name at least one gap that is ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "not",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " \"write a rule\" — usually parser or telemetry.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Lab 7 — Risk arithmetic (worked example, illustrative values):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Components: unusual-geo login 0.4 × confidence 0.8 = 0.32; MFA re-registration 0.5 × 0.9 = 0.45; dormant privileged login 0.6 × 0.85 = 0.51; key creation 0.7 × 0.95 = 0.665. Undecayed sum = 1.945; decay over the observed 30-minute spread with τ = 30 ≈ ×0.82 → 1.59; context multiplier (Tier-1 asset × privileged role) = 1.2 → ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "1.91",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (normalized to 0–100 → ~76; the simulator shows 74 — rounding of per-step decay is expected and accepted). With ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "dedupeCorrelated",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " off the simulator shows ~112 because each of the five alerts contributed as its own incident. Explainability line example: \"Score 74: privileged account reactivated (0.51) after MFA method change (0.45) with new key creation (0.67, decayed) on a Tier-1 asset; alerts correlated into one incident, counted once.\"",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Lab 8 — Case fields (guidance):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " \"None observed\" is acceptable for fields like rollback (no action taken) but ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "not",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " for confidence, first/last seen, or entity list — those must carry values. Two written rejection reasons example: \"Benign: VPN IP is analyst's home ISP (matches corporate range exception).\" / \"Benign: scheduled automation job runs PowerShell weekly under svc-deploy.\"",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Lab 9 — Idempotency formula (model):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "key = sha256(caseId + ':' + actionType + ':' + targetId)",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " — stable across replays of the same alert, unique per target, so the ledger hit on replay returns ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "already-applied",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " without executing. Formula variations that include timestamps or alert IDs are marked wrong: they make replays ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "look",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " new.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Lab 10 — Classifications (model):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Revoke sessions — B/B1 (reversible, single high-value entity); delete S3 bucket — D/B2 (destructive, small group); lookup IP reputation — A/B0 (read-only); isolate kiosk — C/B0 (conditionally reversible, low-value entity); rotate API-key secret — C/B1; disable service account — C/B0 or C/B1 depending on tier. Break test with ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "min_confidence: 0.95",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": ": previously automated decisions at 0.85–0.94 become approvals (the simulator shows 3→1 automated); denials do not increase — denials are driven by policy ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "conditions",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": ", not confidence thresholds alone, a distinction strong answers note.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Lab 11 — Flood runs (model):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Without defenses: queue depth hits max, oldest-first drops, Tier-1 lane shares the pain, drop counters climb, ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "queue-loss",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " SLO fires late (after loss). With quotas/lanes: noise quarantined by circuit breaker, Tier-1 intact, ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "source-quota-exceeded",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " telemetry-health event fires early, drops are ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "accounted",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " (recorded as data). Changelog: \"Add per-source quota 500 EPS for dev tier; enable tiered lanes; alert at 80% quota.\"",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Lab 12 — Scorecard (guidance):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Any complete 6×4 grid earns credit; strong answers mark Merlion Bank Level 2–3 (centralized, partial correlation) with evidence (\"SOAR used only for enrichment\" = Level 1–2 automation), choose Phase 3 or 4, and find the two live anti-patterns available in the case study: \"collect everything\" (40 sources, no tier map) and \"SOAR is just API plumbing\" (enrichment-only, no decision model). The customized north-star sentence example: \"Maximize trustworthy decision velocity per dollar: cut MTTD from hours to <30 min and double verified automation coverage without growing ingestion cost.\"",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Self-check answers from the Main Book (by module):",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "M3 schema drift:",
+        "bold": false,
+        "italic": true,
+        "code": false
+       },
+       {
+        "text": " page the on-call — Tier-1 telemetry impairment is itself a security event.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "M5 casing:",
+        "bold": false,
+        "italic": true,
+        "code": false
+       },
+       {
+        "text": " case-sensitive modifier semantics; fix with ",
+        "bold": false,
+        "italic": false,
+        "code": false
+       },
+       {
+        "text": "|re",
+        "bold": false,
+        "italic": false,
+        "code": true
+       },
+       {
+        "text": " case-insensitive matching and a golden test.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "M6 chain:",
+        "bold": false,
+        "italic": true,
+        "code": false
+       },
+       {
+        "text": " detection execution and parser/normalization links missing; record as a data-component gap.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "M7 double-count:",
+        "bold": false,
+        "italic": true,
+        "code": false
+       },
+       {
+        "text": " one incident contribution plus the one independent alert.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "M9 retryable:",
+        "bold": false,
+        "italic": true,
+        "code": false
+       },
+       {
+        "text": " only the read-only lookup; firewall-rule creation accumulates duplicates.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "M10 202-only:",
+        "bold": false,
+        "italic": true,
+        "code": false
+       },
+       {
+        "text": " none — only Class A read-only actions may succeed on acknowledgment, and even they record provenance.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "M11 lanes:",
+        "bold": false,
+        "italic": true,
+        "code": false
+       },
+       {
+        "text": " into the Tier-1 lane; that is what queue isolation is for.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

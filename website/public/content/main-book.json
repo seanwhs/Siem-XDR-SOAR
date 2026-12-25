@@ -1,0 +1,5756 @@
+{
+ "doc": "main-book",
+ "chapters": [
+  {
+   "id": "about-this-masterclass",
+   "title": "About This Masterclass",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "SIEM–XDR–SOAR Triad Masterclass: Engineering the Modern Security Decision System",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " treats the three pillars of a modern Security Operations Center — Security Information and Event Management (SIEM), Extended Detection and Response (XDR), and Security Orchestration, Automation and Response (SOAR) — as complementary layers of a single, engineered decision system rather than three products on a procurement list.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "This document treats the SIEM–XDR–SOAR triad as a single, engineered security decision system rather than three disconnected products. It provides architecture, engineering, detection, automation, governance, resilience, and operating-model guidance for building high-trust, measurable Security Operations Centers.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The architecture is organized around five core engineering planes — Telemetry, Data, Detection, Response, and Knowledge & Governance — later extended with an explicit Control & Enforcement plane and a continuous Assurance & Learning loop. The objective is clear: compress Mean Time to Detect (MTTD) and Mean Time to Respond (MTTR) without introducing unsafe automation, uncontrolled data cost, brittle integrations, or an opaque collection of duplicated security tools.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "Who This Book Is For"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "This masterclass is written for working professionals who build or run security operations: SOC analysts moving toward engineering roles, security engineers designing detection and response pipelines, platform and DevSecOps teams integrating telemetry, and technical leaders who must evaluate SIEM, XDR, and SOAR capabilities and costs. It is also the companion text for the two-day workshop and the six-week self-paced cohort that share the same curriculum.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "No prior experience with any specific vendor platform is assumed. You should be comfortable reading YAML and JSON, understand basic networking and identity concepts (what an IP address, a login, and a privileged account are), and have run simple commands in a terminal. Everything else is built from first principles.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "How the Material Is Organized"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The book has twelve modules grouped into six phases, and the phases mirror the implementation roadmap used by mature SOCs:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Phase",
+       "Modules",
+       "Engineering Outcome"
+      ],
+      [
+       "A — Foundations",
+       "M1–M2",
+       "A mental model of the triad and trustworthy telemetry"
+      ],
+      [
+       "B — The SIEM Core",
+       "M3–M4",
+       "A governed data plane with a schema contract"
+      ],
+      [
+       "C — Detection",
+       "M5–M6",
+       "Portable, tested, ATT&CK-informed detections"
+      ],
+      [
+       "D — XDR",
+       "M7–M8",
+       "Cross-domain correlation and entity risk"
+      ],
+      [
+       "E — SOAR",
+       "M9–M10",
+       "Safe, verifiable, idempotent automation"
+      ],
+      [
+       "F — Operating at Scale",
+       "M11–M12",
+       "Resilience, metrics, maturity, and continuous improvement"
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Every module follows the same teaching pattern. Concepts are introduced with the ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Four-Question Framework",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — What it is, Why it matters, When to use it (and when not to), and How it works in practice. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Key Concept",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " boxes summarize the ideas worth remembering; ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Pitfall",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " boxes and named ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Pitfall Trap Labs",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " show how real teams get hurt, and how to recover. Hands-on work happens in the Companion Workbook and in TriadLab, the fully client-side reference application that this masterclass builds step by step in the tutorial series.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "The Three Rigor Modes"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The same text serves three audiences, so the book ships with three rigor modes that an author writes once and a renderer filters at presentation time. All three appear in this draft edition as clearly labeled passages; the interactive portal can show or hide each layer:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "Applied / Simulation",
+        "bold": true,
+        "italic": false,
+        "code": false
+       },
+       {
+        "text": " — hands-on guidance: build the thing, run the scenario, check the output. This is the default mode for the workshop track.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Analytical / Standard",
+        "bold": true,
+        "italic": false,
+        "code": false
+       },
+       {
+        "text": " — the reasoning layer: trade-offs, design principles, decision criteria, and worked examples. This is the default mode for the self-paced cohort.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Deep-Dive / Formal",
+        "bold": true,
+        "italic": false,
+        "code": false
+       },
+       {
+        "text": " — formal treatment: state machines, transaction semantics, provenance models, and schema-level contracts for architects and reviewers.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Read the mode that matches your goal today and return to the others when the goal changes. Nothing in any mode depends on material exclusive to another mode.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "Conventions Used in This Book"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Boxes are labeled so you can skim with confidence. Key Concept boxes compress a section into one memorable statement. Pitfall boxes describe mistakes with real consequences. Pitfall Trap Labs walk through a named trap: the scenario, the reproduction, the corrective derivation, and a self-check with the answer revealed below it. Sample telemetry, scores, and dollar figures in exercises and diagrams are illustrative modeling parameters, not measurements from any real environment, and they carry no policy advice about any real agency or vendor.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Companion resources ship in the same repository as this book: the Companion Workbook (labs, worksheets, and answer keys), a multi-part tutorial series that builds TriadLab end to end, a facilitator slide deck with trainer and student guides, and the TriadLab reference application with its test suite. Everything is Free and Open-Source Software (FOSS) under MIT (code) and CC BY-SA 4.0 (documentation and media).",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m01",
+   "title": "m01",
+   "blocks": [
+    {
+     "kind": "image",
+     "caption": "The triad as one feedback system",
+     "path": "assets/fig-triad-loop.png"
+    }
+   ]
+  },
+  {
+   "id": "module-1-the-modern-soc-and-the-triad-mindset",
+   "title": "Module 1 — The Modern SOC and the Triad Mindset",
+   "blocks": [
+    {
+     "kind": "box",
+     "type": "FOURQ",
+     "title": "The SIEM–XDR–SOAR triad",
+     "body": [
+      "What: Three complementary capabilities — SIEM (broad visibility and memory), XDR (integrated cross-domain detection), SOAR (coordinated, governed response) — that together form one security decision system.",
+      "Why: Threats scale in velocity, polymorphism, and automation; manual triage over isolated point solutions cannot keep up, and buying three boxes without engineering the seams produces alert fatigue and brittle automation.",
+      "When: Use the triad framing when designing or evaluating any SOC architecture. Stop using it as a shopping list — evaluate capabilities, data flows, control ownership, and measurable outcomes instead of vendor labels.",
+      "How: Engineer five planes (Telemetry, Data, Detection, Response, Knowledge & Governance), wire them into a closed feedback loop, and measure the system with MTTD, MTTR, coverage, and automation reliability."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "1.1 Why Security Operations Had to Change"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Enterprise IT has moved from relatively static, perimeter-defended data centers toward hybrid multi-cloud, SaaS-heavy, identity-centric, API-driven, containerized, mobile, and increasingly distributed environments. The attack surface and the telemetry surface expanded together. A company that once watched one data center now watches hundreds of SaaS tenants, thousands of endpoints, dozens of cloud accounts, and a fleet of containerized workloads that can be created and destroyed in minutes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The tools evolved in eras, and each era left architectural residue that is still visible in modern SOCs. In the 2000s, fragmented point solutions — antivirus, stateless firewalls, network intrusion detection — produced isolated silos with little historical context and high false-positive rates. The 2010s brought SIEM-centric centralization: log management, syslog collectors, and early SIEMs gave the SOC a search box, but high ingestion cost, alert fatigue, and limited automated response capped their value. The late 2010s added endpoint specialization — EDR platforms delivered excellent host visibility but incomplete network, identity, and cloud context. The 2020s integrated the ecosystem (SIEM, XDR, EDR, NDR, cloud security, SOAR), which fixed context gaps for teams that engineered the integration and produced duplicate telemetry and schema mismatch for teams that did not. Today the frontier is detection-and-response platform engineering: a security data lake, XDR, analytics, SOAR, and identity and exposure context, held together by deliberate data contracts, detection engineering, automation governance, and measurable outcomes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The evolutionary arc can be compressed into one line: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "silos → centralization → specialization → correlation → orchestration → continuous security engineering.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Every organization is somewhere on that line, and every era after the first remains visible in its architecture.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "KEYCONCEPT",
+     "title": "Architecture eras accumulate",
+     "body": [
+      "Modern SOC architectures contain every previous era: siloed point tools survive as telemetry sources, first-generation SIEMs survive as compliance archives, EDR survives as the endpoint sensor layer. The engineering task is not to erase history but to integrate it under explicit contracts."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "1.2 The Triad Is a System, Not Three Boxes"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The most useful mental model treats the three capabilities as complementary layers of a single decision system, each answering a different question:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Capability",
+       "Primary Question",
+       "Main Value",
+       "Typical Failure Mode"
+      ],
+      [
+       "SIEM",
+       "What happened, where, and when?",
+       "Broad visibility, search, correlation, retention, investigation",
+       "Data swamp and alert fatigue"
+      ],
+      [
+       "XDR",
+       "What coordinated behavior is occurring now?",
+       "Cross-domain detection, prioritization, root-cause context",
+       "Vendor/domain coupling or incomplete telemetry"
+      ],
+      [
+       "SOAR",
+       "What should happen next, and can it happen safely?",
+       "Repeatable investigation and response",
+       "Brittle automation or unsafe actions"
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A SIEM is the broad security data and analytical backbone of the SOC: it ingests heterogeneous event streams, provides search and historical context, supports detection logic, and preserves evidence for investigations, compliance, and threat hunting. A production SIEM should be treated as a data platform with security-specific semantics, not simply a log bucket. XDR is best understood as a coordinated detection and response capability spanning multiple security domains; the boundary from SIEM is primarily one of purpose and integration depth, not a rigid technical line. SOAR is a decision-and-action system, not merely a collection of API calls: if SIEM answers \"where did it happen?\" and XDR helps answer \"what coordinated behavior is happening?\", SOAR answers \"what should we do next, who should approve it, and how can we execute it consistently?\"",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The three form a continuous feedback loop. Containment actions themselves produce telemetry. Failed playbooks become engineering signals. False positives feed detection tuning. Newly discovered assets affect coverage metrics. When the loop is broken — detections that never get tuned, playbooks that never get tested, containment that never gets verified — the triad degrades into three disconnected tools that generate work instead of decisions.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "1.3 The Five Engineering Planes"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The architecture organizes engineering work into five planes, later extended with an explicit Control & Enforcement plane:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "Telemetry plane",
+        "bold": true,
+        "italic": false,
+        "code": false
+       },
+       {
+        "text": " — collect and transport trustworthy security signals.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Data plane",
+        "bold": true,
+        "italic": false,
+        "code": false
+       },
+       {
+        "text": " — normalize, enrich, retain, index, and govern security data.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Detection plane",
+        "bold": true,
+        "italic": false,
+        "code": false
+       },
+       {
+        "text": " — turn telemetry into behavioral analytics and high-fidelity findings.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Response plane",
+        "bold": true,
+        "italic": false,
+        "code": false
+       },
+       {
+        "text": " — coordinate investigation, approval, containment, eradication, and recovery.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Knowledge and governance plane",
+        "bold": true,
+        "italic": false,
+        "code": false
+       },
+       {
+        "text": " — maintain asset context, identities, threat intelligence, detection content, playbooks, evidence, and performance metrics.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The planes matter because responsibilities drift without them. When nobody owns the telemetry plane, parsers rot and clocks drift. When nobody owns the knowledge plane, the same detection is written three times and none of them is tested. The planes are a division of labor, not a software layout — one product can serve several planes, and one plane can span several products.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "RIGOR",
+     "mode": "deepdive",
+     "title": "Decision fabric formalization",
+     "body": [
+      "Part II of this masterclass extends the five planes into a *security decision fabric* with four properties: **Observable** (SIEM strengthens Observe and Understand), **Contextual** (the knowledge plane strengthens all stages), **Decidable** (XDR strengthens Understand and Decide), and **Actuable** (SOAR strengthens Decide, Act, and Verify). A sixth plane — Control & Enforcement — is separated from response orchestration: SOAR *requests* endpoint isolation, the EDR control plane *enforces* it and reports resulting state. Separating decision from enforcement reduces architectural coupling and improves auditability."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "1.4 The Questions a Mature SOC Must Answer"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A mature Security Operations Center should not ask, in isolation, \"which product is our SIEM?\" It should instead ask engineering questions with verifiable answers:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "Which telemetry is authoritative?",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Which events must be real-time?",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Which data is retained for hunting and investigations?",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Which detections belong close to the sensor?",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Which correlations require a broad historical data plane?",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Which actions are safe to automate?",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Where is human judgment required?",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "How do we prove that detections and response workflows actually work?",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Each question maps to a plane: the first five to Telemetry and Data, the next two to Response and its safety boundaries, and the last to the Knowledge & Governance plane. If your team cannot answer these questions in a sentence each, the highest-value next step is not a new tool — it is writing the answers down and turning them into contracts and tests, which is exactly what the following modules do.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "1.5 The North Star"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The ultimate engineering objective is ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "maximum trustworthy security decision velocity per unit of operational and financial cost",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": ". Every design decision in this masterclass — schema contracts, detection lifecycle, blast-radius classes, approval gates, metrics — serves that objective. \"Maximum ingestion,\" \"maximum alerts,\" and \"maximum automation\" are not goals; they are failure modes of teams that lost sight of the north star. A decision is ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "trustworthy",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " when an investigator can explain, from the record, why the system concluded what it concluded and acted as it acted. Velocity without trustworthiness just makes mistakes faster.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "1.6 End-of-Module Checklist"
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "You can draw the triad as a feedback loop and name what flows between the pillars.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can name the five planes and give one failure mode per plane when it is unowned.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can restate the eight questions a mature SOC must answer.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can explain to a manager why \"buy three products\" is not the same as \"engineer a decision system.\"",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "module-2-telemetry-engineering-and-collection-contracts",
+   "title": "Module 2 — Telemetry Engineering and Collection Contracts",
+   "blocks": [
+    {
+     "kind": "box",
+     "type": "FOURQ",
+     "title": "A collection contract",
+     "body": [
+      "What: A documented, owned specification per telemetry source: event type, transport, expected rate, required fields, time synchronization, integrity guarantees, retention, criticality, failure alerting, backpressure behavior, and privacy classification.",
+      "Why: Collection is a security control in its own right. A detection can be perfectly written and still fail because the telemetry never arrived, arrived late, arrived mangled, or silently stopped.",
+      "When: Use one for every source you ingest — endpoint, identity, network, cloud, SaaS. Relax it only for deliberately sampled, low-value sources.",
+      "How: Write the contract, wire monitoring against it (availability, latency, completeness, skew), alert on violation, and review the contract whenever the source or pipeline changes."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "2.1 The Collection Problem Nobody Owns"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Telemetry is the sensory system of the SOC, and like any sensory system it fails in ways that are invisible until the moment you need it. Collectors stop. Agents are disabled. Log sources silently disappear when a team migrates an application. Clocks drift until \"unusual login time\" detections fire on perfectly normal behavior. Volume collapses to zero while dashboards stay green because green is the default of an empty chart.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Collection is therefore a security control in its own right, with the same engineering expectations as any control: an owner, an objective, a monitoring story, and a failure mode. For every source, define ownership, event type, transport, expected rate, required fields, time synchronization, integrity guarantees, retention, criticality, failure alerting, backpressure behavior, and privacy classification.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "KEYCONCEPT",
+     "title": "Visibility loss is a security event",
+     "body": [
+      "A mature SOC monitors not only attackers but the health of its own defensive controls: collector stopped, agent disabled, log source disappeared, event volume collapsed, parser error rate increased, clock skew increased, authentication source stopped sending, EDR telemetry gap, cloud audit stream inactive. Detecting your own blindness is a detection use case like any other — with severity, owner, and response guidance."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "2.2 Collection Objectives"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Six objectives govern collection engineering. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Completeness",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — required sources are actually represented; you cannot detect what never arrives. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Timeliness",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — events arrive within the expected latency; a detection that fires forty minutes after the behavior changes the response calculus entirely. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Integrity",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — telemetry cannot be silently modified or truncated in transit. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Availability",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — collectors and queues survive downstream failures instead of dropping data. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Traceability",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — source ownership and pipeline transformations are known, so an investigator can trace a normalized field back to its origin. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Cost control",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — low-value telemetry is sampled, filtered, tiered, or archived deliberately, not by accident.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Metric",
+       "Example Objective"
+      ],
+      [
+       "Source availability",
+       "> 99.5%"
+      ],
+      [
+       "Event delivery latency",
+       "p95 < 60 seconds"
+      ],
+      [
+       "Required-field completeness",
+       "> 98%"
+      ],
+      [
+       "Clock skew",
+       "< 30 seconds"
+      ],
+      [
+       "Parser failure rate",
+       "< 0.5%"
+      ],
+      [
+       "Unexpected schema drift",
+       "0 unreviewed changes"
+      ],
+      [
+       "Collector queue loss",
+       "0 critical-source loss"
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "These service-level objectives are the telemetry plane's definition of \"healthy.\" Publish them, measure them, and treat violations as incidents with owners. The values are illustrative modeling parameters — a team serving a regulated environment may tighten them; a team onboarding its first sources may start looser and tighten as coverage matures.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "2.3 The Collection Contract, Concretely"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A collection contract is a short table per source. The example below shows one for an identity provider — the most commonly under-monitored source in mid-size organizations:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Attribute",
+       "Example"
+      ],
+      [
+       "Source owner",
+       "Infrastructure Security"
+      ],
+      [
+       "Event type",
+       "Authentication"
+      ],
+      [
+       "Transport",
+       "Syslog / API / agent"
+      ],
+      [
+       "Expected rate",
+       "5,000 EPS"
+      ],
+      [
+       "Required fields",
+       "timestamp, actor, target, source IP, result"
+      ],
+      [
+       "Time synchronization",
+       "NTP required"
+      ],
+      [
+       "Integrity",
+       "TLS / authenticated transport"
+      ],
+      [
+       "Retention",
+       "30 days hot + 180 days archive"
+      ],
+      [
+       "Criticality",
+       "Tier 1"
+      ],
+      [
+       "Failure alert",
+       "Required"
+      ],
+      [
+       "Backpressure behavior",
+       "Queue / spool"
+      ],
+      [
+       "Privacy classification",
+       "Internal / sensitive"
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Tiering matters: Tier 1 sources are detection-critical (identity, EDR, cloud control plane), and every downstream guarantee is strictest for them. Tier 5 sources are low-value noise, and the correct engineering decision is often ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "not to ingest them at all",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " rather than to ingest and filter them expensively.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "RIGOR",
+     "mode": "analytical",
+     "title": "OpenTelemetry and the security boundary",
+     "body": [
+      "OpenTelemetry's security guidance emphasizes protecting telemetry from exposure and tampering and defending collectors against denial-of-service conditions. These concerns apply directly to security telemetry pipelines: the OpenTelemetry Collector and its equivalents are part of the security boundary — encrypted, authenticated, least-privilege, and protected against tampering and denial of service. An attacker who can stop or poison telemetry has partially defeated the detection plane before writing a single malicious packet."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "2.4 Backpressure and Queue Design"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A telemetry pipeline should assume downstream components can fail. Use durable queues. If storage becomes unavailable, fill queues, alert operators at threshold, apply controlled degradation, preserve Tier-1 telemetry, recover, and replay. Avoid silently dropping security telemetry; if you must drop, drop by policy (lowest tier first), record the drop, and surface the gap as a data-quality event.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The standard pattern is a small set of durable buffers between producers and consumers: agents spool locally when the collector is unreachable; the collector spools when the ingestion endpoint is unreachable; the ingestion layer admits, validates, and routes. Each hop acks only after durable persistence. Backpressure then propagates honestly: a slow data plane slows collectors, which spool agents, which grow disk — and the monitoring that watches those spool depths tells you hours before anything is lost.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "2.5 The Event Pattern: Raw Plus Normalized"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "One design decision shapes everything downstream: keep the raw event, and add the normalized representation beside it rather than instead of it.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "code",
+     "lang": "text",
+     "lines": [
+      "Raw Event",
+      "   │",
+      "   ├── immutable raw copy   (forensics & troubleshooting)",
+      "   │",
+      "   └── normalized security event",
+      "          │",
+      "          ├── enrichment",
+      "          ├── detection",
+      "          └── analytics"
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Normalization without a preserved raw event destroys forensic context and makes parser debugging nearly impossible; raw events without normalization lock every detection to vendor field names. The raw copy is the evidence; the normalized copy is the working material. Module 3 turns this pattern into a versioned data contract built on OCSF semantics.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "2.6 End-of-Module Checklist"
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "You can write a collection contract for a real source, including backpressure behavior and failure alerting.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can define telemetry health SLOs and say what happens when each is violated.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can explain why the raw-plus-normalized pattern beats either extreme.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can list at least five \"defense impairment\" events your SOC should detect.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "module-3-the-data-plane-normalization-ocsf-and-the-data-cont",
+   "title": "Module 3 — The Data Plane: Normalization, OCSF, and the Data Contract",
+   "blocks": [
+    {
+     "kind": "box",
+     "type": "FOURQ",
+     "title": "The security data contract",
+     "body": [
+      "What: A versioned, tested specification of the normalized fields every security event exposes — semantics, types, required-vs-optional, cardinality, and mapping to standards such as OCSF — with raw events preserved alongside.",
+      "Why: Without normalization, the same concept appears under dozens of names (`src_ip`, `source_ip`, `client_ip`, `SrcAddr`, `SourceAddress`, `remoteAddress`), and every detection couples itself to one vendor's spelling. Schema drift then breaks detections silently.",
+      "When: Normalize anything that feeds detection, correlation, or cross-source search. Do not normalize away vendor-native fields that carry unique forensic value — normalize *plus* preserve.",
+      "How: Adopt a layered strategy (preserve raw, normalize common semantics, map to OCSF, version the contract, test against representative events, measure mapping coverage as an engineering metric)."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "3.1 Why Normalization Matters"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A detection that depends on \"source IP\" should not care whether the event came from a firewall that spells it ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "SrcAddr",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " or an identity provider that spells it ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "ipAddress",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": ". Without normalization, every new log source forces you to fork your detection library, and cross-source correlation — the entire point of a SIEM — becomes string-matching archaeology. With normalization, the detection plane writes against stable semantics while the data plane absorbs vendor differences in parsers.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The Open Cybersecurity Schema Framework (OCSF) provides an extensible, vendor-agnostic security-event schema intended to simplify ingestion and normalization. Its design is deliberately agnostic to storage and collection mechanisms, making it useful as a semantic layer rather than a requirement to adopt a particular SIEM. OCSF organizes events into categories and classes (for example, ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Authentication",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " under ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Identity & Access Management",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " activities) with well-defined attributes such as ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "activity_id",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": ", ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "actor",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": ", ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "src_endpoint",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": ", ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "dst_endpoint",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": ", and status codes. TriadLab uses an OCSF-flavored subset precisely because it is practical to implement in a browser and faithful enough to teach the real thing.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "3.2 The Layered Schema Strategy"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A practical strategy has seven habits, applied together:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "ordered",
+     "items": [
+      {
+       "num": "1",
+       "runs": [
+        {
+         "text": "Preserve source-native fields.",
+         "bold": true,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": " The raw event is retained, immutable, and queryable when needed.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "2",
+       "runs": [
+        {
+         "text": "Normalize common security semantics.",
+         "bold": true,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": " Core fields — time, actor, target, action, outcome, endpoints, severity — get stable names.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "3",
+       "runs": [
+        {
+         "text": "Map to an organizational canonical model.",
+         "bold": true,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": " Your own contract sits between vendors and standards, so one change propagates predictably.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "4",
+       "runs": [
+        {
+         "text": "Maintain mappings to OCSF (or another standard) where useful.",
+         "bold": true,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": " Standards mapping makes tooling and hiring easier.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "5",
+       "runs": [
+        {
+         "text": "Version the data contract.",
+         "bold": true,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": " Semantic version it like software; breaking changes require review and migration notes.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "6",
+       "runs": [
+        {
+         "text": "Test detections against representative events.",
+         "bold": true,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": " Golden events per source prove parsers and detections still agree.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      },
+      {
+       "num": "7",
+       "runs": [
+        {
+         "text": "Track mapping coverage as an engineering metric.",
+         "bold": true,
+         "italic": false,
+         "code": false
+        },
+        {
+         "text": " \"68% of ingested classes map to the canonical model\" is a dashboard, a backlog, and a conversation with vendors.",
+         "bold": false,
+         "italic": false,
+         "code": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "code",
+     "lang": "json",
+     "lines": [
+      "{",
+      "  \"metadata\": { \"product\": \"triadlab\", \"version\": \"1.0.0\", \"uid\": \"evt-8f31c2\" },",
+      "  \"activity_id\": 2,",
+      "  \"category_uid\": 3,",
+      "  \"class_uid\": 3002,",
+      "  \"class_name\": \"Authentication\",",
+      "  \"severity_id\": 3,",
+      "  \"status_id\": 2,",
+      "  \"time\": 1771935300000,",
+      "  \"actor\": { \"user\": { \"name\": \"j.tan\", \"uid\": \"u-114\", \"domain\": \"CORP\" } },",
+      "  \"src_endpoint\": { \"ip\": \"203.0.113.77\", \"port\": 51511, \"geo\": { \"country\": \"SG\" } },",
+      "  \"dst_endpoint\": { \"name\": \"vpn-gw-01\", \"ip\": \"10.40.2.10\" },",
+      "  \"raw\": { \"vendor\": \"idp-x\", \"original\": { \"SrcAddr\": \"203.0.113.77\", \"User\": \"CORP\\\\\\\\j.tan\", \"Result\": \"SUCCESS\" } }",
+      "}"
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "raw",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " block in this TriadLab-normalized authentication event preserves the vendor's original fields — the normalized event is an addition, never a replacement.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "PITFALL",
+     "title": "Normalize away the raw event",
+     "body": [
+      "Teams that overwrite raw events with normalized ones lose forensic context, cannot debug parsers, and cannot recover when the normalization itself is wrong. The anti-pattern table in Module 12 lists this as a named anti-pattern for a reason: \"normalize away the raw event\" produces \"loss of forensic context, difficult troubleshooting.\" Storage is cheaper than an investigation you cannot reconstruct."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "3.3 Data Quality: The Often-Missed SIEM Problem"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A detection can be perfectly written and still fail because the telemetry is incomplete. Define explicit data-quality SLOs and monitor them continuously: field completeness for required fields, parser failure rate, event latency distribution, clock skew per source, schema drift rate, and source availability. Treat each as a first-class metric with thresholds and alerting, not a debug statistic.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Schema drift deserves special attention because it is silent. Detect: a field appears or disappears, a type changes (string to integer), an enum gains a value, structure changes (flat to nested), cardinality changes (single value to array), or volume changes shape. The schema registry is a security dependency — treat changes to it like changes to production code, with review, testing, and rollback.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "TRAP",
+     "title": "Trap Lab: The Field That Quietly Changed",
+     "body": [
+      "**Named trap:** schema drift silently zeroing a detection.",
+      "**Scenario:** Your identity provider version upgrade renames `SrcAddr` to `sourceAddress`. Your canonical parser maps `SrcAddr`; the new events parse \"successfully\" with a missing field, so the parser failure rate stays flat. Your impossible-travel detection keeps running — against an empty field — and matches nothing. Three weeks later an incident review asks why nobody detected the anomalous logins.",
+      "**Reproduction:** In TriadLab, run the scenario `schema-drift` in the simulator: the IDP source flips field names at day 2; watch the detection fire rate collapse to zero while parser errors stay at zero.",
+      "**Corrective derivation:** The parser must validate *required-field completeness* per event, not just parse success. Emit a data-quality event when required fields are missing; alert on the rate; block promotion of source upgrades until golden-event tests pass against the new schema. In code: `if (required.map(f => evt[f]).some(v => v === undefined)) emitDataQuality(evt, 'missing-required-field')`.",
+      "**Self-check:** Parser success rate is 100%, field completeness for `src_endpoint.ip` fell from 99.8% to 0.1%, detections reference the field. Do you page anyone? *(Answer: yes — this is a Tier-1 telemetry impairment; the detection plane is blind, which is itself a security event.)*"
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "3.4 Retention and Cost Architecture"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Retention should be driven by use cases rather than arbitrary \"keep everything forever\" policies. A useful metric is ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "security value per unit of telemetry cost",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": ", not simply total ingestion volume. Consider ingest volume, event cardinality, query frequency, regulatory requirements, legal hold, incident investigation needs, compression, index overhead, egress costs, archive retrieval time, and cryptographic integrity requirements.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Data value decays with age, but not to zero — which is why tiering works:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "code",
+     "lang": "text",
+     "lines": [
+      "DATA VALUE",
+      "    ▲",
+      "    │       ┌──────────────┐",
+      "    │       │ Hot          │  real-time detection & response",
+      "    │       └──────────────┘",
+      "    │       ┌──────────────┐",
+      "    │       │ Warm         │  investigations",
+      "    │       └──────────────┘",
+      "    │       ┌──────────────┐",
+      "    │       │ Cold/Archive │  compliance, forensics, replay",
+      "    │       └──────────────┘",
+      "    └──────────────────────────▶ TIME"
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Classify data into Tier 1 (detection-critical) through Tier 5 (low-value/noise). Do not apply aggressive filtering merely to reduce a bill; first establish which detections and investigations depend on the data. Cost optimization techniques — filtering non-security-relevant data upstream, tiered storage, compression, sampling high-volume low-value telemetry where acceptable, aggregating repetitive network data, avoiding duplicate ingestion into multiple products, and routing data by use case — are engineering decisions that follow from the tier map, never budget cuts that precede it.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "RIGOR",
+     "mode": "applied",
+     "title": "Mapping exercise (Workbook Lab 3)",
+     "body": [
+      "Take three real events from three different sources in your environment. Identify, for each: the semantic fields present, the fields missing against your canonical model, and where the raw event will live. Produce the mapping table and the golden-event test file. The Workbook provides the worksheet and a worked example."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "3.5 End-of-Module Checklist"
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "You can explain the layered schema strategy and why raw preservation is non-negotiable.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can name six schema-drift shapes and the monitoring that catches each.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can design a three-tier retention map with cost drivers for each tier.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can compute and defend a data-quality SLO table for one real source.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "module-4-siem-in-practice-search-correlation-and-the-analyst",
+   "title": "Module 4 — SIEM in Practice: Search, Correlation, and the Analyst Workflow",
+   "blocks": [
+    {
+     "kind": "box",
+     "type": "FOURQ",
+     "title": "SIEM",
+     "body": [
+      "What: The broad security data and analytical backbone of the SOC — ingestion, parsing, normalization, enrichment, search, correlation, historical hunting, compliance evidence, and retention management.",
+      "Why: Every other capability depends on it: XDR correlations need historical context, SOAR enrichment needs entity data, and incident reconstruction needs memory. No SIEM, no past.",
+      "When: Use it for broad heterogeneous visibility, long-term search, cross-source queries, custom analytics, and audit trails. Prefer purpose-built sensors (EDR/NDR) for domain- deep detections rather than forcing everything through the SIEM.",
+      "How: Engineer the end-to-end data flow (collect → transport → parse → normalize → enrich → index → detect → alert → case) and treat each hop as a monitored, owned, versioned stage."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "4.1 Typical Responsibilities"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A production SIEM carries nine responsibilities. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Centralized security telemetry collection",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — one place where every source lands. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Parsing and normalization",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — turning vendor dialects into the data contract. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Event enrichment",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — attaching asset, identity, geo, and threat-intelligence context. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Search and investigation",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — fast, flexible queries over the normalized plane and raw events. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Correlation and detection",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — scheduled and streaming analytics over single events and sequences. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Historical threat hunting",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — proactive queries over retained data. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Compliance and audit support",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — evidence retention with integrity guarantees. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Alert routing and case evidence",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — findings that carry their evidence into cases. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Retention and lifecycle management",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — the tier map from Module 3, enforced.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The failure mode of skipping any of these is predictable. Skip enrichment and every alert forces analysts to gather context by hand — the exact friction MTTD measures. Skip retention lifecycle and cost explodes or legal holds fail. Skip normalization and every detection is a one-off.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "4.2 The End-to-End Data Flow"
+    },
+    {
+     "kind": "code",
+     "lang": "text",
+     "lines": [
+      "[Sources]  Endpoint/EDR • Windows • Linux • Identity/IAM",
+      "           Firewall/VPN/Proxy • DNS/DHCP • Cloud control plane",
+      "           SaaS applications • Kubernetes/containers • Apps/DBs • TI",
+      "                 │",
+      "                 ▼",
+      "[Collection]  Agents • Syslog • APIs • Cloud streams • Object storage • OTel",
+      "                 │",
+      "                 ▼",
+      "[Transport]   Durable queues, encrypted, authenticated, backpressured",
+      "                 │",
+      "                 ▼",
+      "[Parse & Normalize]  parsers per source → canonical contract (+ raw preserved)",
+      "                 │",
+      "                 ▼",
+      "[Enrich]      asset inventory • identity context • threat intel • geo",
+      "                 │",
+      "                 ▼",
+      "[Detect]      real-time + scheduled analytics, correlation rules",
+      "                 │",
+      "                 ▼",
+      "[Alert → Case]  dedup, prioritization, evidence attachment, case creation",
+      "                 │",
+      "                 ▼",
+      "[Investigate]  search, timelines, entity pivots, hunting"
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Every arrow in that pipeline is a place where telemetry can be lost, delayed, mangled, or made untrustworthy — and every arrow therefore has a health metric (Module 2) and an owner. Teams that draw this diagram for ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "their own",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " environment, with real product names and real latencies, discover within an hour which hop nobody owns.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "KEYCONCEPT",
+     "title": "The pipeline is the product",
+     "body": [
+      "Analysts experience the SIEM as a search box, but the SIEM *is* the pipeline. Detection quality, alert latency, investigation speed, and cost are all decided at pipeline design time — before a single rule is written."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "4.3 Search and the Analyst Workflow"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "An investigation is a conversation with the data plane. The analyst workflow that mature SOCs standardize looks like this: (1) ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Frame",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " the question in entity and behavior terms (\"what did this service account do, from where, in the last 48 hours?\"); (2) ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Query",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " the normalized plane first, then raw events for details the contract does not carry; (3) ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Pivot",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " on entities — the user, device, IP, hash — letting one result become the next query; (4) ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Timeline",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " the findings into a sequence; (5) ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Capture",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " the evidence into the case so the next analyst never re-runs the queries.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "SIEM query fluency is a trainable skill, and the Workbook labs exercise it against TriadLab's event stream: reconstruct an authentication chain, find the first occurrence of a hash, compute per-entity event counts over a window, and correlate a process tree with a network connection. These are the muscle movements of every real platform.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "4.4 Cross-Source Queries and Historical Context"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The distinctive power of the SIEM plane is breadth. Endpoint telemetry sees the process; network telemetry sees the connection; identity telemetry sees the login; cloud telemetry sees the API call. Individually each is a weak signal. The SIEM's historical breadth lets a query assemble them into one narrative — the machine that logged in oddly, then ran PowerShell, then reached a rare external domain, then touched file shares. That assembly is exactly what Module 7 formalizes as XDR-style correlation, and it only works when the data plane in this module is trustworthy.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "PITFALL",
+     "title": "Collect everything",
+     "body": [
+      "\"Collect everything\" is the most expensive way to defer the question \"what is this SIEM for?\" The result is cost explosion, noise, slow investigations, and analyst fatigue. Ingest follows the tier map and the detection catalog's *required data components* — coverage in service of named detections and named hunting hypotheses, not volume for its own sake."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "4.5 Dashboards That Answer Real Questions"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Dashboards earn their place by answering standing questions: Are my Tier-1 sources alive and on time? What is the detection volume by rule and by entity, and is anything flooding? What is our current MTTA/MTTR trend? Which entities have accumulated risk this week? What did we contain automatically, and did verification pass? If a dashboard tile does not answer one of those, it is decoration.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "RIGOR",
+     "mode": "deepdive",
+     "title": "Event-time vs processing-time",
+     "body": [
+      "Security analytics are inherently temporal, and conflating *event time* (when the behavior happened) with *processing time* (when the pipeline saw it) corrupts every windowed analysis. Do not assume `event_time = ingestion_time`. Use event time for behavioral windows, account for late-arriving events with bounded lateness, deduplicate on stable event identifiers, and support replay for detection regression testing and incident reconstruction. TriadLab carries both timestamps on every event and its tests assert that windows are evaluated on event time."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "4.6 End-of-Module Checklist"
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "You can draw the SIEM data flow for your own environment with real latencies and owners.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can run the five analyst-workflow steps against a real incident in TriadLab.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can explain event-time versus processing-time and why windows must use event time.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can justify every dashboard tile in terms of a standing SOC question.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "module-5-detection-engineering-and-sigma",
+   "title": "Module 5 — Detection Engineering and Sigma",
+   "blocks": [
+    {
+     "kind": "box",
+     "type": "FOURQ",
+     "title": "Detection engineering",
+     "body": [
+      "What: Treating detections as software: versioned, owned, tested, peer-reviewed, deployed through pipelines, monitored in production, and retired deliberately — using Sigma as the portable, vendor-neutral rule language.",
+      "Why: Untested rules silently rot, duplicate each other, and fire on stale logic; unowned rules nobody dares to change become detection debt. Detections that fail open cost exactly as much as having no detection — plus the false confidence.",
+      "When: Apply the full lifecycle to every production detection. Prototype freely, but promotion to production requires the checklist: identity, owner, tests, telemetry proof, response guidance.",
+      "How: Author in Sigma (or your canonical equivalent), compile to the backend, regression-test against malicious, benign, and boundary corpora, deploy through shadow → canary → full production, and monitor rule health in operation."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "5.1 Every Production Detection Should Have"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "MITRE ATT&CK is valuable because it describes adversary behaviors and provides a common language for detection and analytics. A modern implementation maps threat scenarios through technique, detection strategy, required data components, telemetry source, analytics, alert/finding, and response action. Every production detection should carry:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "Unique identifier, owner, purpose, threat hypothesis",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "ATT&CK mapping, required telemetry, query/rule",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Severity, confidence, expected false positives, suppression criteria",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "Test cases, response guidance, last reviewed date, performance metrics",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "That metadata is not bureaucracy — it is what makes a detection changeable a year later. \"Why does this rule exist?\" \"What breaks if the field disappears?\" \"What does a false positive look like?\" The metadata answers all three, and its absence is why some SOCs have ten thousand rules nobody dares to touch.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "5.2 Sigma: Portable Detection Content"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Sigma provides an open YAML-based format for describing detections independently of a specific SIEM backend, creating a useful separation between threat logic and backend-specific implementation. A real rule from the Sigma community shows the shape:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "code",
+     "lang": "yaml",
+     "lines": [
+      "title: Suspicious GrpConv Execution",
+      "id: f14e169e-9978-4c69-acb3-1cff8200bc36",
+      "status: test",
+      "description: >",
+      "  Detects the suspicious execution of a utility to convert Windows 3.x",
+      "  .grp files or for persistence purposes by malicious software or actors",
+      "references:",
+      "    - https://twitter.com/0gtweet/status/1526833181831200770",
+      "author: Florian Roth (Nextron Systems)",
+      "date: 2022-05-19",
+      "tags:",
+      "    - attack.privilege-escalation",
+      "    - attack.persistence",
+      "    - attack.t1547",
+      "logsource:",
+      "    category: process_creation",
+      "    product: windows",
+      "detection:",
+      "    selection:",
+      "        CommandLine|contains:",
+      "            - 'grpconv.exe -o'",
+      "            - 'grpconv -o'",
+      "    condition: selection",
+      "falsepositives:",
+      "    - Unknown",
+      "level: high"
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The anatomy generalizes: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "logsource",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " selects the telemetry stream; ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "detection",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " declares named selections with field modifiers (",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "|contains",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": ", ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "|startswith",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": ", ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "|endswith",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": ", ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "|re",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": ") and a ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "condition",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " combining them; ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "tags",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " map to ATT&CK; ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "level",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " and ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "falsepositives",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " carry operational guidance. TriadLab's detection engine implements exactly this subset — a Sigma-flavored YAML compiler that turns selections into predicates over its OCSF-flavored events.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Sigma also supports ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "correlation rules",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " for relationships among events — event counts, value counts, temporal relationships, ordered temporal relationships, and aggregation-oriented forms. Single-event rules identify signals; correlation logic identifies behavioral sequences, which is where most high-value detections live.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "5.3 The Detection Engineering Lifecycle"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Detection engineering should be treated like software engineering. The lifecycle: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "hypothesis",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (a threat scenario and the behavior it implies) → ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "author",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (rule + metadata + required data components) → ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "test",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (unit tests with golden events; regression suite) → ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "review",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (peer review of logic, FP expectations, response guidance) → ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "deploy",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (shadow mode → canary population → limited production → full production) → ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "monitor",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (fire rate, FP rate, latency, data dependency health) → ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "tune/retire",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (update from feedback; retire when the telemetry or threat disappears).",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Shadow mode and canary deployment deserve emphasis because they de-risk exactly the failure that hurts most: a broken rule deployed fleet-wide. A new rule runs in shadow (logs what it ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "would",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " have fired on, raises no alerts) for a review window; then canary on a limited population; then production. Replay against historical data adds the final proof: run the new rule over last month's events and diff the firings against known incidents and known noise.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "TRAP",
+     "title": "Trap Lab: The Regression That Deployed Fleet-Wide",
+     "body": [
+      "**Named trap:** an innocent field rename breaking forty detections at once.",
+      "**Scenario:** A data-plane engineer standardizes `CommandLine` casing across parsers. No parser errors, no schema-drift alert (the field still exists — the *values* changed shape). Forty process-creation detections that match on specific casing stop matching. Deployment proceeds through canary because \"nothing changed.\"",
+      "**Reproduction:** In TriadLab, scenario `casing-drift` upper-cases process command lines at day 2. Watch every case-sensitive `contains` rule go quiet while the health dashboard stays green.",
+      "**Corrective derivation:** Rule tests must run against the *live* data contract, not recorded snapshots. Golden-event suites are executed on every parser and contract change (CI), with each production detection's test corpus attached to the rule. Value-shape changes are a schema-drift class of their own — monitor per-field value distributions, not just field presence.",
+      "**Self-check:** A rule with `CommandLine|contains: 'grpconv -o'` stops firing; data shows `GRPCONV -O /S` appearing. Was this a true negative? *(Answer: no — modifier semantics are case-sensitive in most backends; the rule needs `|contains|re` with case-insensitive matching or explicit casing variants, plus a golden test that would have caught it.)*"
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "5.4 Regression Testing Detections"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Every detection change can introduce false negatives, false positives, query performance regressions, parser incompatibility, or backend-specific behavior. Maintain a corpus of known malicious events, known benign events, boundary cases, historical incidents, and adversary emulation events. Execute the regression suite before production deployment — every time. In TriadLab, ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "npm test",
+       "bold": false,
+       "italic": false,
+       "code": true
+      },
+      {
+       "text": " runs the engine against exactly such a corpus (per-rule positive/negative/boundary fixtures), which is the miniature of what a mature SOC automates.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "5.5 Response Guidance Is Part of the Detection"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A detection without response guidance is half a detection. Every rule carries: what the alert means in plain language, first analysis steps, enrichment to gather, containment options with their blast radius, and escalation paths. This text is what SOAR playbooks consume (Module 9) and what analysts read at 3 a.m. — it is cheaper to write while the author remembers the threat hypothesis than to reconstruct it during an incident.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "KEYCONCEPT",
+     "title": "Detections are content with dependencies",
+     "body": [
+      "A production detection = logic + metadata + tests + required telemetry + response guidance. Remove any one and the rule becomes either a false-positive generator (no tests, no FP expectations), a silent failure (no telemetry proof), or an unactionable alert (no response guidance)."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "5.6 End-of-Module Checklist"
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "You can read and author a Sigma rule: logsource, selections, modifiers, condition, tags, level, falsepositives.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can explain shadow → canary → production promotion and what each stage de-risks.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can define the regression corpus for one real detection.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can write response guidance that a playbook could consume without translation.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "module-6-att-ck-informed-coverage-and-adversary-emulation",
+   "title": "Module 6 — ATT&CK-Informed Coverage and Adversary Emulation",
+   "blocks": [
+    {
+     "kind": "box",
+     "type": "FOURQ",
+     "title": "ATT&CK-informed coverage",
+     "body": [
+      "What: A detection catalog mapped to MITRE ATT&CK techniques, where every coverage claim is backed by an evidence chain from technique to verified response path, and continuously tested through adversary emulation.",
+      "Why: A spreadsheet checkbox proves nothing about whether the telemetry exists, the parser works, the detection fires, the alert reaches a case, and the response succeeds. Coverage theater is expensive and comforting at the same time.",
+      "When: Use ATT&CK as the organizing language for detection planning, gap analysis, purple-team exercises, and threat-informed reporting. Do not use it as a checklist disconnected from data and response.",
+      "How: Technique → detection strategy → analytic → data component → telemetry source → parser/normalization → detection execution → test event → finding → response path verified."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "6.1 ATT&CK as an Engineering Language, Not a Checklist"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "MITRE ATT&CK's current detection material describes concrete ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "data components and analytics",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " rather than treating generic \"data sources\" as sufficient. Security visibility must be expressed in terms of the specific observable behavior a detection needs: not \"process telemetry\" but \"process creation with command-line arguments,\" not \"network traffic\" but \"DNS query for a newly registered domain.\" This precision is what makes the evidence chain possible.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Using ATT&CK as a checklist (\"we have 3 rules tagged T1059, we're 40% covered\") produces superficial coverage claims, no telemetry validation, and no operational response. Using it as an engineering language means each technique entry in your catalog names: the detection strategy, the data components required, the telemetry sources that provide them, the analytics implemented, and the state of the evidence chain.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "KEYCONCEPT",
+     "title": "Evidence chains over checkboxes",
+     "body": [
+      "ATT&CK technique → Detection strategy → Analytic → Data component → Telemetry source → Parser/normalization → Detection execution → Test event → Finding generated → Response path verified. This chain is far stronger than a spreadsheet checkbox, and every break in the chain is a named, ownable engineering gap."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "6.2 Adversary Emulation with Atomic Red Team"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Adversary emulation generates the test events that prove the chain end to end. The invoke-AtomicRedTeam framework executes ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "atomic tests",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — small, mapped, self-contained technique simulations — so a team can validate a specific detection without building a full intrusion scenario. An atomic test specification is honest about its own footprint:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "code",
+     "lang": "yaml",
+     "lines": [
+      "attack_technique: T1059.001",
+      "display_name: Command and Scripting Interpreter: PowerShell",
+      "atomic_tests:",
+      "  - name: Obfuscation - stdin",
+      "    executor:",
+      "      name: powershell",
+      "      command: |",
+      "        $cmds = [System.Convert]::FromBase64String(...)",
+      "        # executes a benign encoded string to generate telemetry",
+      "    detection:",
+      "      - Sigma: proc_creation_win_powershell_obfuscated_stdin"
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The purple-team loop closes the system: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Threat scenario → ATT&CK technique → Adversary emulation → Telemetry generated → Detection fires? → SOAR responds? → Containment verified? → Gaps recorded → Engineering backlog.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " This converts security operations from a static deployment into a continuously tested system. TriadLab's scenario engine plays the same role in simulation: each scenario generates the telemetry an atomic test would have produced, letting you validate rules and playbooks offline.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "6.3 Continuous Control Validation and Synthetic Security Monitoring"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The same discipline scales up to the complete chain: continuously test that telemetry arrives → detection works → alert generated → case created → enrichment works → response authorization works → control executes → verification succeeds. Implement synthetic authentication anomalies, suspicious processes, phishing messages, and isolation requests as controlled test transactions — analogous to synthetic monitoring in application reliability engineering. A synthetic transaction that fails anywhere in the chain is an incident against the SOC itself, with the same paging expectations.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "TRAP",
+     "title": "Trap Lab: The Coverage Dashboard That Lied",
+     "body": [
+      "**Named trap:** ATT&CK coverage claimed by rule count.",
+      "**Scenario:** A quarterly report claims \"75% ATT&CK coverage.\" An auditor picks T1555 (credentials from password stores) and asks to see a firing detection, its evidence, and a verified containment. The catalog has two tagged rules; one depends on telemetry that stopped arriving eight months ago; the other has never produced a true positive and its response guidance is the rule author's name.",
+      "**Reproduction:** In TriadLab's coverage view, filter rules by \"evidence chain complete.\" The default catalog shows rule tags; the evidence column reveals which rules have test events, telemetry proof, and verified response paths. Count the difference — that delta is the gap between the two kinds of \"coverage.\"",
+      "**Corrective derivation:** Coverage = techniques with a *complete, currently verified* evidence chain. Implement the chain as data (each link a boolean with a timestamp and owner), report both raw-tag and verified coverage, and let the delta drive the backlog. The report that claims 75% becomes a report that claims 38% verified — and a defensible one.",
+      "**Self-check:** Your red team runs an atomic test for T1003.001 (LSASS memory); the EDR logs it, no SIEM rule fires. Which links in the chain are missing? *(Answer: detection execution (no rule covers the sensor's output shape), and possibly parser/normalization — the data component exists, the analytic does not. Record the gap with owner and required data component, not just \"add rule.\")*"
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "6.4 Detection Debt"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Like technical debt, detection debt accumulates: stale rules, undocumented exceptions, dead data sources, untested playbooks, duplicate detections, missing telemetry, excessive suppression, unknown ownership. Maintain an explicit register with item, owner, risk, age, and action. Review it on a cadence like any other engineering backlog — the register exists so that debt is a decision, not a surprise.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "6.5 End-of-Module Checklist"
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "You can state the evidence chain for one technique and name the weakest link.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can run an atomic test (or a TriadLab scenario) and trace the telemetry to a finding.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can explain the difference between tagged coverage and verified coverage.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can populate a detection debt register with owners and actions.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "module-7-xdr-cross-domain-correlation-and-entity-risk",
+   "title": "Module 7 — XDR: Cross-Domain Correlation and Entity Risk",
+   "blocks": [
+    {
+     "kind": "box",
+     "type": "FOURQ",
+     "title": "XDR-style correlation",
+     "body": [
+      "What: Coordinated detection and response across security domains — grouping multi-domain signals around entities (user, device, IP, cloud account, workload) into coherent attack narratives with explainable risk scores.",
+      "Why: The principal value of XDR-like architectures is not \"more alerts.\" It is turning weak signals into a strong narrative: each event individually may be benign; together they represent a coherent attack sequence.",
+      "When: Correlate across domains when single-domain detections are weak or gameable, and when response depends on context no single sensor has. Do not force every correlation into one product — engineer the correlation, wherever it lives.",
+      "How: Entity resolution → cross-domain grouping → entity risk scoring with decay, deduplication, and explainability → prioritized cases with root-cause context."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "7.1 The Capability Map"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The modern stack includes five overlapping capability classes, and architecture should be based on capabilities and control ownership, not marketing labels:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Domain",
+       "Core Telemetry",
+       "Response Levers"
+      ],
+      [
+       "EDR",
+       "Process trees, command lines, file activity, persistence; memory/process telemetry where supported",
+       "Endpoint isolation and response"
+      ],
+      [
+       "NDR / Network analytics",
+       "Connection metadata, DNS, protocol behavior",
+       "Lateral movement, unusual east-west traffic, beaconing, reconnaissance"
+      ],
+      [
+       "SIEM",
+       "Broad heterogeneous visibility, historical analysis, cross-source queries",
+       "Retention, custom analytics, compliance and audit"
+      ],
+      [
+       "XDR",
+       "Integrated multi-domain detection, alert grouping, entity-centric investigation",
+       "Automated context and vendor-integrated response"
+      ],
+      [
+       "SOAR",
+       "Workflow, enrichment, case management, approvals, cross-tool actions",
+       "Repetitive response"
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "SIEM versus XDR in one line: the SIEM wins on broad third-party log ingestion and long-term search; XDR wins on endpoint depth, cross-domain behavioral detection as a core capability, vendor-native detections, and root-cause context. Automating containment usually sits outside the SIEM and often inside XDR or a SOAR-orchestrated control plane. These are capabilities to verify against your own data flows, not labels to argue about.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "7.2 From Weak Signals to Strong Narrative"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Consider four events in ninety minutes, each individually unremarkable: a user authenticates from an unusual geography (plausible — travel happens); an MFA method is re-registered (plausible — phones change); a dormant privileged account logs in (plausible — admins return); a cloud API key is created by that account (also plausible individually). Together they are a textbook account-takeover chain. The value of cross-domain correlation is exactly this: each weak signal becomes a component of a narrative whose prior probability of innocence is vanishingly small.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "code",
+     "lang": "text",
+     "lines": [
+      "09:14  User authenticates from unusual geography",
+      "          │",
+      "          ▼",
+      "09:15  MFA challenge accepted from unfamiliar device",
+      "          │",
+      "          ▼",
+      "09:16  Dormant privileged account activated",
+      "          │",
+      "          ▼",
+      "09:18  New cloud API key created → High-risk identity incident"
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "7.3 Entity-Centric Detection"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A mature SOC correlates around entities: user, device, IP address, cloud account, workload, application, domain, mailbox, API key, service principal, process, session. Entity-centric correlation enables ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "entity risk scoring",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " rather than isolated alert scoring — the question shifts from \"how bad is this alert?\" to \"how concerning is this entity's recent behavior?\"",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Identity is the new security perimeter and must be a first-class entity. Collect authentication events, MFA events, conditional-access decisions, group changes, privilege changes, service-principal activity, token issuance, session revocation, password changes, and API-key activity. The same detection means different things on different assets: PowerShell execution may be normal on an automation server, suspicious on a domain controller, expected on a developer workstation, and highly suspicious on a kiosk. Detection should therefore consume ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "event + asset criticality + asset role + user privilege + business owner + expected behavior",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — one of the strongest arguments for integrating CMDB, identity, endpoint, cloud inventory, and security analytics.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "7.4 Risk Scoring That Analysts Can Trust"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A useful conceptual model — explicitly not a universal mathematical formula — is:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "code",
+     "lang": "text",
+     "lines": [
+      "entity_risk = decayed( sum( component_scores ) ) × context_multiplier",
+      "component   = f( signals for this entity, confidence of each )"
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Design principles that keep scores honest: avoid opaque scores that analysts cannot interpret; keep component scores explainable; apply decay over time so yesterday's noise stops dominating today; avoid double-counting correlated alerts (a grouped incident contributes once, not per constituent); separate severity from confidence; include asset and identity context; and record why a score changed.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "TRAP",
+     "title": "Trap Lab: The Score That Doubled Itself",
+     "body": [
+      "**Named trap:** double-counting correlated alerts inflating entity risk.",
+      "**Scenario:** An entity risk engine sums every alert's score. A multi-stage attack generates one parent correlation and four child alerts — all referencing the same behavior. The entity's risk is computed as five contributions instead of one, inflating it 5×, which auto-escalates a Class-C containment that the policy would never have authorized at true risk.",
+      "**Reproduction:** In TriadLab, run scenario `double-count`: the risk table shows the same correlation counted five times; flip the engine's `dedupeCorrelated` flag and watch the score halve and halve again.",
+      "**Corrective derivation:** Risk contributions must be computed over an **alert graph**, not an alert list: cluster alerts into incidents first; each incident contributes `severity × confidence` once; constituents contribute evidence, not score. Assert it in tests: `sum(incident scores) <= sum(raw alert scores)` with equality only when no correlations exist.",
+      "**Self-check:** Entity X has 12 alerts; 11 belong to one correlation with one root cause. What is the correct contribution count? *(Answer: one incident contribution — plus at most one for the genuinely independent twelfth alert.)*"
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "7.5 Alert Deduplication, Clustering, and Campaigns"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Alert volume can be reduced without suppressing detection by clustering related findings into campaign-level incidents. Deduplication should retain evidence from every constituent alert — grouping is not deletion. Campaign-level correlation is particularly valuable for ransomware, credential theft, phishing, lateral movement, cloud account compromise, and supply-chain attacks, where the same behavior repeats across entities with small variations.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "RIGOR",
+     "mode": "deepdive",
+     "title": "The security graph",
+     "body": [
+      "Formalize the entity-centric model as a graph supporting attack-path analysis, entity resolution, incident clustering, privilege-risk analysis, blast-radius calculation, and response planning. Build a canonical identity layer that is time-aware, because users change roles, devices, departments, and privileges — an entity's state at 09:14 must be reconstructed with the facts known *at* 09:14, not today's org chart."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "7.6 End-of-Module Checklist"
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "You can place EDR, NDR, SIEM, XDR, and SOAR on the capability map with honest trade-offs.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can narrate a multi-stage attack from five weak signals and say which correlations would join them.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can implement entity risk scoring with decay, deduplication, and explainability.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can explain why identity must be a first-class, time-aware entity.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "module-8-case-management-evidence-and-the-investigation-work",
+   "title": "Module 8 — Case Management, Evidence, and the Investigation Workflow",
+   "blocks": [
+    {
+     "kind": "box",
+     "type": "FOURQ",
+     "title": "The structured case",
+     "body": [
+      "What: A first-class investigation record — Case ID, severity, confidence, first/last seen, affected users and assets, indicators, related alerts, ATT&CK techniques, timeline, evidence, actions, approvals, containment/recovery state, and lessons learned.",
+      "Why: Every high-severity alert should become a structured case rather than a chat message. Chat threads evaporate; cases survive turnover, audits, legal holds, and the \"why did we do that?\" question six months later.",
+      "When: Create a case for anything with response actions, anything that escalates, and anything compliance or legal may ever ask about. Low-severity signal stays in dashboards and hunting — not everything is a case.",
+      "How: Generate cases from prioritized findings with evidence attached automatically; structure the timeline as the primary narrative; record actions and approvals as they happen; close with lessons learned feeding Module 12's metrics."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "8.1 Structured Cases"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A case should contain: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Case ID",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (stable, quotable, carried into every action and log); ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Severity and Confidence",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (kept separate — Module 5's discipline continues here); ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "First/Last Seen",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (event-time bounds of the activity); ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Affected Users/Assets",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (the entity list, not a free-text sentence); ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Indicators",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (hashes, IPs, domains, mailboxes — normalized, with sources); ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Related Alerts",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (the cluster that produced the case); ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "ATT&CK Techniques",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (the narrative's mapping); ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Timeline",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (the sequence, with event-time, not discovery-time); ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Evidence",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (queries, outputs, screenshots, hash-verified artifacts); ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Actions",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (what was done, by whom or by what playbook); ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Approvals",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (who authorized what, when); ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Containment/Recovery State",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (desired vs observed, Module 10's vocabulary); and ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Lessons Learned",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (the closed loop's entry point).",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A timeline is often more operationally valuable than a large collection of disconnected alerts — it is the difference between \"here are forty objects\" and \"here is what happened, in order, with confidence.\"",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "8.2 Evidence and Forensic Integrity"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The triad must preserve enough evidence to explain what happened, when, which identity acted, which asset was involved, what telemetry existed, what automated actions were performed, and who approved high-impact actions. Consider immutable storage, access control, cryptographic hashing, timestamp integrity, chain of custody, retention policy, legal hold, and export capability. In a client-side teaching environment, TriadLab demonstrates the ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "pattern",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " rather than the infrastructure: every action and approval is recorded with a decision provenance record (Module 10), and exported cases carry a hash chain so tampering with one entry is detectable.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "KEYCONCEPT",
+     "title": "The case is the contract",
+     "body": [
+      "The case record is the contract between the SOC and everyone who will ever read the investigation: the next analyst on shift, the incident commander, the auditor, the regulator, and the future you. Write it so all six can reconstruct the decisions."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "8.3 The Investigation Workflow"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A repeatable investigation workflow keeps cases consistent across analysts: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Triage",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (confirm the finding matches the rule's purpose; reject obvious false positives with a reason, feeding tuning) → ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Scope",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (entities, time bounds, related clusters via entity pivots) → ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Establish narrative",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (timeline with ATT&CK mapping) → ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Decide",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (response options evaluated against blast radius and policy; approvals obtained where required) → ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Act",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (execute or orchestrate; record everything) → ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Verify",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (state transitions confirmed — Module 10) → ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Close",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (recovery confirmed, lessons learned written, metrics updated).",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The triage step deserves respect: rejecting a false positive ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "with a written reason",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " is tuning input, not wasted time. Rejections without reasons are how the same false positive survives three quarters.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "8.4 High-Impact Response Flows"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Three response flows cover the majority of real SOC work, and each maps cleanly onto cases and playbooks:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Phishing:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " User report → extract URLs/hashes/sender → threat-intel enrichment → sandbox/reputation checks → search mail environment → determine campaign scope → remove matching messages → revoke sessions if credential theft suspected → notify affected users → close with evidence.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Credential theft:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Identity anomaly → check recent authentication → check device posture → check privilege → check active sessions → revoke sessions → force credential reset where appropriate → investigate endpoint → verify no persistence remains.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Malware execution:",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " High-confidence EDR finding → collect process tree → hash/reputation enrichment → identify affected user and asset → check lateral movement → isolate endpoint → acquire evidence → hunt for same indicators → eradicate → restore → validate.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Notice what all three have in common: information-gathering steps first, reversible actions before irreversible ones, verification explicitly listed, and evidence captured throughout. These are the templates TriadLab's bundled playbooks implement.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "8.5 Case Metrics Feed the System"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Cases are the unit of measurement for the whole decision system. From case records, compute detection efficacy (confirmed true positives / total detection-triggered cases), false-positive rate per rule, analyst touch time, MTTA and MTTR, containment time, and recurrence rate. Module 12 turns these into the balanced scorecard — but the data has to be captured ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "in",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " the case, by the workflow, or it will be reconstructed by memory, badly.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "PITFALL",
+     "title": "Every alert is an incident",
+     "body": [
+      "Treating every alert as an incident produces case overload and poor prioritization. Prioritization is a filter with criteria: severity, confidence, entity criticality, and correlation membership decide what becomes a case. The filter's criteria are written policy, and the false-positive reasons from triage are the feedback that keeps the filter honest."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "8.6 End-of-Module Checklist"
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "You can list the fourteen fields of a structured case and say what question each answers.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can run the seven-step investigation workflow on a TriadLab scenario.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can narrate the phishing, credential-theft, and malware flows with reversible-first ordering.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can compute detection efficacy and MTTA/MTTR from case records.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "module-9-soar-playbooks-automation-safety-and-idempotency",
+   "title": "Module 9 — SOAR: Playbooks, Automation Safety, and Idempotency",
+   "blocks": [
+    {
+     "kind": "box",
+     "type": "FOURQ",
+     "title": "SOAR",
+     "body": [
+      "What: The decision-and-action layer — workflow, enrichment, case management, approvals, cross-tool actions, and repeatable response — governed by an automation maturity model and human-in-the-loop safety boundaries.",
+      "Why: If SIEM answers \"where did it happen?\" and XDR helps answer \"what coordinated behavior is happening?\", SOAR answers \"what should we do next, who should approve it, and how can we execute it consistently?\" Without it, response quality depends on which analyst is on shift.",
+      "When: Automate information gathering immediately; automate reversible actions as trust grows; automate irreversible containment only with approval gates, verification, and rollback. Never automate \"because the vendor demo did.\"",
+      "How: Model playbooks as state machines (Module 10), classify actions by blast radius, gate on authorization policy, make every action idempotent, verify state transitions, and instrument reliability."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "9.1 SOAR Architecture and the Maturity Model"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "SOAR is a decision-and-action system, not merely a collection of API calls. Its components — playbook engine, connector library, case integration, enrichment services, approval workflow, and audit trail — exist to make response ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "consistent, explainable, and measured",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": ". The maturity model gives teams a vocabulary for honest progress:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Level",
+       "Capability",
+       "Example"
+      ],
+      [
+       "0",
+       "Manual",
+       "Analyst performs every step"
+      ],
+      [
+       "1",
+       "Assisted",
+       "SOAR presents enrichment"
+      ],
+      [
+       "2",
+       "Automated enrichment",
+       "IOC lookups happen automatically"
+      ],
+      [
+       "3",
+       "Conditional automation",
+       "Low-risk actions execute automatically"
+      ],
+      [
+       "4",
+       "Closed-loop response",
+       "Detection → decision → containment → verification"
+      ],
+      [
+       "5",
+       "Adaptive automation",
+       "Playbooks dynamically choose actions based on context and confidence"
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Most organizations should not attempt Level 5 immediately. The highest-value progression is usually: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "automate information gathering first, then reversible actions, then carefully controlled containment.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Each level adds failure modes as well as capabilities — Level 3 without verification creates fast wrong actions; Level 4 without rollback creates fast, wrong, ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "sticky",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " actions.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "9.2 Human-in-the-Loop Safety"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "High-impact actions should often require explicit approval: disable user account, isolate production server, revoke privileged sessions, modify firewall policy, delete cloud resources, quarantine business-critical mailboxes, rotate high-value credentials. A playbook should define ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "preconditions, authorization, blast radius, rollback, verification, timeout, and escalation",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": ". Prefer ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "reversible action → verify → irreversible action",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " over ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "irreversible action → hope",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": ".",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Zero-trust for SOAR means never trusting the alert alone: \"the alert is trusted, therefore the action is trusted\" is exactly backwards. Validate alert authenticity, detection confidence, target identity, current target state, authorization, and action safety — every high-impact action is evaluated as a separate security decision. Module 10 turns this into policy-as-code; this module turns it into playbook structure.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "9.3 Integration Reliability and Idempotency"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Every connector should be treated as production software. Define authentication method, secret rotation, timeout, retry policy, rate limits, idempotency, error handling, API version, permission scope, audit logging, and rollback capability. Secrets discipline: dedicated service identities, minimal permissions, no long-lived static secrets, centralized secret management, rotation, monitoring of connector identities, separation of read and write credentials, short-lived credentials where supported. Segment automation into ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "SOAR-READ",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": ", ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "SOAR-CONTAIN",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": ", and ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "SOAR-ADMIN",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " identities, and define a strongly authenticated, tightly authorized, logged, and reviewed break-glass path for when normal automation is unavailable.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "TRAP",
+     "title": "Trap Lab: Three Alerts, Three Disabled Accounts, Zero Suspicion",
+     "body": [
+      "**Named trap:** non-idempotent playbooks amplifying duplicate alerts.",
+      "**Scenario:** A flapping identity alert fires three times in ten minutes (a known misconfiguration, not an attack). The account-disabling playbook has no idempotency: it disables the same account three times, creates three duplicate firewall rules, sends three hundred notifications, and — the piece that surfaces in the retrospective — three separate \"security action\" entries that the audit team must reconcile.",
+      "**Reproduction:** In TriadLab, feed the same event into the `disable-account` playbook three times with `idempotency: off`; the action log shows three executions and three state changes. Switch `idempotency: on` (stable action keys) and rerun: execution 2 and 3 resolve as `already-applied, skipping` in milliseconds.",
+      "**Corrective derivation:** Idempotency keys are built from stable identifiers — `sha256(caseId + actionType + targetId)` — checked against an action ledger before execution. \"Verify state rather than blindly repeating actions\": before disabling an account, ask the control plane whether it is already disabled. Use stable incident identifiers and action keys; if a playbook receives the same alert three times, it must not disable the same account three times.",
+      "**Self-check:** Which of these is *safely* retryable without an idempotency key: (a) disable account, (b) create firewall block rule, (c) lookup IP reputation? *(Answer: only (c) — a read-only action. (a) and (b) are state-changing; (b) is worse because repeated creates accumulate conflicting rules.)*"
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "9.4 Playbook Testing"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Treat playbooks like software. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Unit-test",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " enrichment, lookup, parsing, condition evaluation, and action invocation. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Integration-test",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " SOAR → EDR / IAM / Firewall / Ticketing / Chat. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "End-to-end test",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " detection → case → enrichment → approval → action → verification → evidence. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Chaos-test",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " API timeout, expired credential, rate limiting, duplicate alert, malformed response, missing asset, unavailable endpoint, and conflicting actions. TriadLab ships vitest suites for all four categories in miniature — the chaos tests are the ones most teams skip and most incidents retire.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "9.5 The Three Canonical Playbooks"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The Module 8 response flows become three bundled TriadLab playbooks: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "phish-triage",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (Level 2: enrichment and scoping automated, decisions manual), ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "cred-theft",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (Level 3: enrichment automated, session revocation conditionally automated for non-privileged targets, approval gate for privileged), and ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "malware-contain",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (Level 4: full closed loop on high-confidence findings against Tier-2/3 assets, approval gate on production isolation). Their definitions are data — JSON state machines — which is what makes them testable, diffable, and reviewable like code.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "RIGOR",
+     "mode": "analytical",
+     "title": "What actually changes MTTR",
+     "body": [
+      "MTTR is influenced by context availability, case quality, playbook quality, integration reliability, authorization delays, containment mechanisms, and recovery readiness. The automation ladder attacks these in order: enrichment availability (Level 1–2) removes the biggest single delay in most SOCs; playbook quality and integration reliability (Levels 3–4) remove handoff friction; authorization policy (Module 10) removes approval latency without removing judgment."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "9.6 End-of-Module Checklist"
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "You can locate your organization honestly on the automation maturity model and name the next safe step.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can define preconditions, authorization, blast radius, rollback, verification, timeout, and escalation for one playbook.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can design idempotency keys for two actions and defend one action as non-retryable.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can write the chaos-test list for one connector.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "module-10-decision-semantics-state-machines-blast-radius-and",
+   "title": "Module 10 — Decision Semantics: State Machines, Blast Radius, and Policy-as-Code",
+   "blocks": [
+    {
+     "kind": "box",
+     "type": "FOURQ",
+     "title": "Governed response semantics",
+     "body": [
+      "What: An explicit model for every response decision — playbook state machines (DETECTED → ENRICHING → TRIAGED → AUTO-ACT/APPROVAL → EXECUTING → VERIFYING → RESOLVED/ESCALATED), action classes A–D, blast-radius categories B0–B4, desired/requested/observed state, and recorded decision provenance.",
+      "Why: \"Automation success is a successful API call\" is the most dangerous assumption in response engineering. Without state semantics, you cannot verify containment, cannot authorize proportionately, and cannot explain afterwards why the system acted.",
+      "When: Use for any action beyond read-only enrichment — and for the review, versioning, and testing of the authorization logic itself.",
+      "How: Represent authorization logic as reviewable, version-controlled, testable code; record decision provenance (inputs, scores, policy versions, results) so a future investigator can answer *why* the system took a particular action."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "10.1 Desired State, Requested State, Observed State"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A major improvement to SOAR design is distinguishing three states. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Desired state",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " is what policy says the world should look like (\"endpoint X is contained\"). ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Requested state",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " is what the playbook asked the control plane to do (\"POST /isolate X returned 202\"). ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Observed state",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " is what the control plane reports is actually true (\"agent heartbeat confirms isolation active\"). ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Automation success is a verified state transition, not a successful API call.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " The playbook must poll or receive events and verify state before declaring success — and when observed state never converges to desired state, that discrepancy is itself a finding that escalates.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "10.2 The Playbook State Machine"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Complex playbooks should be modeled as explicit state machines:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "code",
+     "lang": "text",
+     "lines": [
+      "DETECTED → ENRICHING → TRIAGED → AUTO-ACT / APPROVAL → EXECUTING → VERIFYING → RESOLVED",
+      "                                                          │",
+      "                                                          └──▶ ESCALATED (verify failed / timeout / denial)"
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Every transition has preconditions and produces a provenance record. Escalation is a ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "first-class outcome",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": ", not a failure: an approval that times out, a verification that never converges, or a denied action all route the case to a human with full context attached.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "10.3 Action Classes and Blast Radius"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Classify actions by reversibility, and authorize by blast radius:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Class",
+       "Meaning",
+       "Examples"
+      ],
+      [
+       "A",
+       "Read-only",
+       "IP reputation lookup, asset inventory query"
+      ],
+      [
+       "B",
+       "Reversible",
+       "Temporary session revocation, quarantine a mailbox you can release"
+      ],
+      [
+       "C",
+       "Conditionally reversible",
+       "Account disable with documented restore path"
+      ],
+      [
+       "D",
+       "Irreversible/destructive",
+       "Resource deletion, credential reset for high-value keys"
+      ]
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Category",
+       "Scope"
+      ],
+      [
+       "B0",
+       "Single low-value entity"
+      ],
+      [
+       "B1",
+       "Single high-value entity"
+      ],
+      [
+       "B2",
+       "Small asset group"
+      ],
+      [
+       "B3",
+       "Business-unit-wide"
+      ],
+      [
+       "B4",
+       "Enterprise-wide control"
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Blast radius and reversibility together determine automation authority: a Class-A/B0 action may be fully automated; a Class-D/B4 action requires two-person approval regardless of confidence. The mapping is policy — written, versioned, and testable — not tribal knowledge.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "TRAP",
+     "title": "Trap Lab: The API Call That Wasn't a Containment",
+     "body": [
+      "**Named trap:** declaring success on HTTP 202.",
+      "**Scenario:** A ransomware response playbook calls the EDR API to isolate an endpoint and marks the case contained on the 202 response. The endpoint's agent had been tampered with hours earlier and never received the command. The SOC reports containment; the encryption job completes. Nobody re-checks because \"the playbook said success.\"",
+      "**Reproduction:** In TriadLab, run scenario `false-success`: the simulated control plane accepts the request but reports observed state `healthy` on the next poll. With `verifyState: off`, the case closes RESOLVED with the attack still active; with `verifyState: on`, the playbook enters VERIFYING, detects non-convergence, escalates, and the case shows the discrepancy in its provenance.",
+      "**Corrective derivation:** Every state-changing action transitions the playbook to VERIFYING and requires an observed-state confirmation (poll or callback) within a timeout. Non-convergence → ESCALATED with evidence. Unit-test the pattern: a stub control plane that 202s but never confirms must produce an escalated case, never a resolved one.",
+      "**Self-check:** Which action classes can be marked success on request acknowledgment alone? *(Answer: only Class A read-only actions, and even those record provenance. Everything else waits for observed state.)*"
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "10.4 Policy-as-Code for Response"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Represent authorization logic explicitly so it is reviewable, version-controlled, testable, explainable, and auditable:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "code",
+     "lang": "yaml",
+     "lines": [
+      "# response-policy.yaml (excerpt, TriadLab format)",
+      "rules:",
+      "  - id: POL-004",
+      "    action_class: C",
+      "    blast_radius_max: B1",
+      "    conditions:",
+      "      min_confidence: 0.85",
+      "      target_not_in: [role:executive, tier:1-critical]",
+      "      playbook_verified: true",
+      "    approval: single-analyst",
+      "    rollback: documented",
+      "    on_deny: escalate",
+      "  - id: POL-011",
+      "    action_class: D",
+      "    blast_radius_min: B3",
+      "    approval: two-person",
+      "    window: business-hours",
+      "    on_timeout: escalate"
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The policy engine evaluates each action request against the rule set; the result — allow, deny, or require-approval — is recorded with the inputs that produced it. Change management treats policy files like production code: Draft → Peer review → Test → Canary → Production → Monitor → Review → Retire.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "10.5 Decision Provenance"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Store decision provenance so a future investigator can answer why the system took a particular action: Decision ID, Alert/Case ID, input events, enrichment results, risk score, policy/playbook versions, action requested, authorization result, control-plane result, verification result, timestamp. High-impact decisions must be explainable and auditable — this record is the difference between \"the SOC decided\" and \"the SOC can show its work.\"",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "10.6 End-of-Module Checklist"
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "You can distinguish desired, requested, and observed state and locate all three in a case record.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can classify five real actions into Classes A–D and map them to blast-radius categories.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can write a policy-as-code rule with conditions, approval, rollback, and deny behavior.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can enumerate the fields of a decision provenance record.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "module-11-resilience-and-security-of-the-security-stack",
+   "title": "Module 11 — Resilience and Security of the Security Stack",
+   "blocks": [
+    {
+     "kind": "box",
+     "type": "FOURQ",
+     "title": "Security of the security stack",
+     "body": [
+      "What: Threat modeling, resilience engineering, and continuous validation applied to the SIEM/XDR/SOAR platform itself — its telemetry, detections, playbooks, connectors, secrets, and administrative access.",
+      "Why: The platform is itself a high-value target. An attacker who compromises it may suppress alerts, delete evidence, modify detection rules, alter playbooks, steal threat intelligence, access credentials, or trigger destructive response actions.",
+      "When: Always. Every transition in the decision chain is a trust boundary, and every component failure mode needs a documented degradation story *before* it is needed at 3 a.m.",
+      "How: Explicit operational states (NORMAL, DEGRADED, SEVERELY DEGRADED, FAILED), durable queues and backpressure, segmented identities, alert-flooding defenses, SLOs with error budgets, and synthetic security transactions."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "11.1 Failure Modes and Resilience"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "SIEM failure",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — impacts: loss of visibility, delayed detection, inability to investigate. Mitigations: buffering, redundant collectors, multi-zone architecture, durable queues, degraded-mode operation, independent critical telemetry paths. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "XDR failure",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — impacts: loss of high-fidelity detections, reduced endpoint response. Mitigations: independent SIEM analytics, sensor-local detections, alternate containment paths. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "SOAR failure",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — impacts: delayed response, automation unavailable. Mitigations: documented manual fallback, independent control-plane access, emergency procedures, idempotent replay.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Define explicit degradation states and change behavior accordingly: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "NORMAL",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (full function), ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "DEGRADED",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (non-critical features shed, Tier-1 preserved), ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "SEVERELY DEGRADED",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (manual response only for critical paths), ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "FAILED",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (break-glass). Control actions should produce measurable feedback; ineffective containment must generate escalation and engineering investigation — a closed loop, not a fire-and-forget.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "11.2 Adversarial Testing of the Triad"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Threat-model the triad itself: telemetry poisoning, detection suppression, parser exploitation, schema manipulation, alert flooding, SOAR credential theft, playbook tampering, connector abuse, response-action abuse, evidence destruction. Administrative controls: separate administrative identities, phishing-resistant MFA, least privilege, privileged access management, just-in-time access, approval for high-impact changes. Technical controls: immutable backups, configuration version control, signed detection content where feasible, connector secret isolation, network segmentation, audit logging, change detection. Operational controls: regular restore tests, playbook dry runs, detection regression tests, connector failure drills, tabletop exercises.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "KEYCONCEPT",
+     "title": "The security stack must defend itself",
+     "body": [
+      "Monitor logging health, agent health, detection changes, playbook changes, privileged administration, connector secrets, and data deletion. An attacker who can turn off your logging has already won the first engagement — detect the turning-off."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "11.3 Alert Flooding, Circuit Breakers, and Safety Budgets"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Defend against intentional low-value event floods with rate limiting, prioritization, aggregation, deduplication, circuit breakers, queue isolation, per-source quotas, and high-priority traffic lanes. Each playbook defines a ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "safety budget",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": ": maximum actions per minute, maximum targets per execution, maximum concurrent executions, maximum blast radius, maximum retries, and maximum runtime. Safety budgets turn \"the playbook went wild\" from an outage into a contained, observable event.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "box",
+     "type": "TRAP",
+     "title": "Trap Lab: The Flood That Emptied the Queue",
+     "body": [
+      "**Named trap:** a noisy source starving Tier-1 telemetry.",
+      "**Scenario:** A misconfigured dev application emits 40,000 EPS of low-value debug events. The ingestion queue fills; the platform silently drops oldest-first; identity events (Tier 1, 5,000 EPS) lose 30% of their window. No parser errors, no alerts — but impossible-travel detection now sees half the logins, and a real ATO goes unseen.",
+      "**Reproduction:** In TriadLab, scenario `alert-flood`: enable the `dev-noise` source at day 2 and watch queue depth and drop counters; enable `circuit-breaker` and per-source quotas and rerun — the noise is quarantined, Tier-1 flows intact, and the flood itself raises a telemetry-health event.",
+      "**Corrective derivation:** Per-source quotas + queue isolation by tier + circuit breakers that quarantine a flooding source instead of letting it contaminate shared queues + drop accounting (every drop recorded as data) + the Module 2 health SLOs alerting on loss. Dropping by *policy* with evidence beats silent oldest-first loss.",
+      "**Self-check:** Where does a high-priority identity event go when the shared queue is full and per-tier lanes are configured? *(Answer: into the Tier-1 lane — queue isolation exists precisely so noise cannot block critical telemetry.)*"
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "11.4 Platform SLOs, Error Budgets, and Automation SRE"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Define explicit service-level objectives for telemetry (availability, latency, field completeness), detection (execution latency, dependency monitoring, failure surfacing), and SOAR (enrichment success, fallback paths, verification evidence). Calculate error budgets by risk class, not merely aggregate success rate — a 99% success rate that fails exactly the Class-D destructive actions is worse than a 97% rate that never fails those. Track availability, latency, throughput, failure rate, dependency health, change failure rate, rollback success, and mean time to recovery: the practice of ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Security Automation Reliability Engineering",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": ".",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "11.5 AI-Assisted Operations with Guardrails"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "AI/ML can augment alert summarization, incident clustering, entity resolution, query generation, threat-intel enrichment, anomaly detection, and investigation assistance. A safe architecture routes AI recommendations through a policy engine and authorization layer before SOAR and the control plane: the model assists reasoning without becoming an uncontrolled enforcement authority. Define an explicit response autonomy policy mapping actions to ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Full, Conditional, Approval, or Manual",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " levels — threat-intel lookup (Full), temporary isolation (Conditional), credential reset (Approval), resource deletion (Manual). The model proposes; the policy disposes; the provenance records.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "11.6 Continuous Validation"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Continuous control validation ties Modules 5, 6, and 10 together: synthetic transactions test the complete path — telemetry arrives → detection works → alert generated → case created → enrichment works → response authorization works → control executes → verification succeeds. Run them on a schedule; treat failures as SOC-impacting incidents. The result is a SOC that knows it works ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "before",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " the adversary tests the knowledge.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "11.7 End-of-Module Checklist"
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "You can name the failure modes and mitigations for SIEM, XDR, and SOAR independently.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can define the four degradation states for your own stack and what changes in each.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can write a safety budget for one playbook.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can specify which actions are Full/Conditional/Approval/Manual for an AI-assisted workflow.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "module-12-metrics-maturity-and-the-road-to-the-decision-fabr",
+   "title": "Module 12 — Metrics, Maturity, and the Road to the Decision Fabric",
+   "blocks": [
+    {
+     "kind": "box",
+     "type": "FOURQ",
+     "title": "The measurable SOC",
+     "body": [
+      "What: A balanced measurement system — visibility, detection, response, reliability, resilience, and business outcomes — driving a maturity roadmap from fragmented tooling to a continuously engineered security decision fabric.",
+      "Why: A mature SOC does not optimize for \"number of alerts detected.\" Without outcome metrics, teams optimize what is easy to count — ingestion, alert volume, automation count — and drift away from the north star.",
+      "When: Measure from day one; recalibrate the scorecard quarterly; let the maturity model set the roadmap, not the vendor roadmap.",
+      "How: Instrument MTTD/MTTR and their drivers, track coverage and efficacy, run the six-phase implementation roadmap, close every incident back into detections, playbooks, controls, and architecture."
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "12.1 Metrics That Matter"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Better metrics than alert volume: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "coverage",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (required detections implemented / identified), ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "data coverage",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (required telemetry available / identified), ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "detection efficacy",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " (confirmed true positives / total detection-triggered cases), ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "automation success",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": ", and ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "response efficiency",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — MTTD, MTTA, MTTR, containment time, enrichment time, analyst touch time, false-positive rate, recurrence rate.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "MTTD is influenced by telemetry latency, detection quality, correlation, alert prioritization, and analyst availability. MTTR is influenced by context availability, case quality, playbook quality, integration reliability, authorization delays, containment mechanisms, and recovery readiness. A better architecture improves both by removing workflow friction: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "raw event → useful context → high-confidence finding → decision-ready case → authorized action → verified containment.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The balanced scorecard spans six dimensions — visibility (telemetry coverage, source availability, data latency, parser health), detection (ATT&CK coverage, detection efficacy, false-positive rate, detection latency), response (MTTA, MTTR, containment time, automation success), reliability (playbook failure rate, connector uptime, queue loss, pipeline error rate), resilience (restore-test success, degraded-mode capability, incident exercise results), and business outcomes (incidents contained, analyst hours saved, recurrence reduction, high-risk exposure reduction).",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "image",
+     "caption": "MTTD and MTTR improve together",
+     "path": "assets/fig-metrics.png"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The figure above is an illustrative modeling example built from TriadLab sample data — not measurements from any real environment. The pattern it shows is the point: automation levels rise in the safe order (enrichment first), MTTD falls as correlation quality improves, and MTTR falls as playbook quality and authorization latency improve.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "12.2 Architectural Anti-Patterns"
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Anti-Pattern",
+       "Result"
+      ],
+      [
+       "Collect everything",
+       "Cost explosion, noise, slow investigations, analyst fatigue"
+      ],
+      [
+       "Buy XDR and eliminate SIEM",
+       "Historical gaps, vendor dependency, weak third-party visibility"
+      ],
+      [
+       "Automate everything",
+       "Unsafe containment, cascading failures, business disruption"
+      ],
+      [
+       "Use ATT&CK as a checklist",
+       "Superficial coverage claims, no telemetry validation, no operational response"
+      ],
+      [
+       "Every alert is an incident",
+       "Case overload, poor prioritization"
+      ],
+      [
+       "SOAR is just API plumbing",
+       "Brittle playbooks, no decision model, weak verification"
+      ],
+      [
+       "Normalize away the raw event",
+       "Loss of forensic context, difficult troubleshooting"
+      ],
+      [
+       "Never retire detections",
+       "Detection debt, duplicated alerts, unmaintainable content"
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Every one of these is a shortcut past an engineering discipline taught in an earlier module — which is what makes them recognizable in the wild.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "12.3 The Maturity Model"
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Level",
+       "Description"
+      ],
+      [
+       "1 — Fragmented",
+       "Isolated tools, manual investigation, poor telemetry coverage"
+      ],
+      [
+       "2 — Centralized",
+       "SIEM, common dashboards, basic detections"
+      ],
+      [
+       "3 — Correlated",
+       "XDR-style cross-domain analytics, entity context, ATT&CK-informed coverage"
+      ],
+      [
+       "4 — Orchestrated",
+       "SOAR, automated enrichment, conditional response, case integration"
+      ],
+      [
+       "5 — Continuously Engineered",
+       "Replayable detections, synthetic monitoring, policy-as-code, measurable automation reliability, closed-loop learning, resilient degraded modes, evidence-backed coverage"
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The goal is not simply to reach Level 5 by purchasing more technology; it requires engineering discipline. Most enterprises operate between Levels 2 and 4; the jump from 4 to 5 is organizational — policy-as-code, synthetic validation, and closed-loop learning are practices, not products.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "12.4 The Implementation Roadmap"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Phase 1 — Establish Visibility.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Inventory critical assets; identify Tier-1 telemetry; deploy resilient collection; establish time synchronization; define the normalized event model; measure pipeline health.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Phase 2 — Build the SIEM Foundation.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Centralize high-value logs; implement retention tiers; build investigation dashboards; establish baseline detections; implement data-quality monitoring.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Phase 3 — Detection Engineering.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Create the ATT&CK-informed detection catalog; define required data components; implement Sigma where portable content is useful; add behavioral correlations; establish regression testing.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Phase 4 — XDR Integration.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Integrate endpoint, network, identity, and cloud telemetry; implement entity-centric correlation and unified risk context.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Phase 5 — SOAR.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Automate enrichment first, then case creation, then low-risk actions; add human approval gates; implement verification and rollback; instrument playbook reliability.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Phase 6 — Optimization.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Measure MTTD/MTTR; tune false positives; retire duplicate detections; optimize data costs; run purple-team exercises; test failure modes; continuously improve coverage.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Governance runs across all phases: security content is production code, managed through Draft → Peer review → Test → Canary → Production → Monitor → Review → Retire, with a detection debt register (item, owner, risk, age, action) and an explicit team ownership model — detection engineering, security data engineering, SOAR/automation engineering, SOC analysts, and incident response.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "12.5 What \"Good\" Looks Like"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "A mature SOC does not merely have SIEM, XDR, and SOAR products installed. It has a system in which telemetry is complete, timely, and trustworthy; events are semantically consistent without destroying raw evidence; detections are tested, mapped, and monitored; findings are correlated into explainable entity narratives; cases capture evidence and decisions; automation is stateful, idempotent, reversible where possible, and verified; high-impact actions are governed by blast-radius policy; the stack defends itself; degradation is designed rather than suffered; and every incident outcome flows back into detections, playbooks, controls, and architecture.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "12.6 The Security Decision Fabric"
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The SIEM–XDR–SOAR model becomes significantly more powerful when the three pillars are treated as components of a broader ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "security decision fabric",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " with four properties — Observable, Contextual, Decidable, Actuable — strengthened respectively by SIEM, the knowledge plane, XDR, and SOAR, with the knowledge/governance plane strengthening all stages. The strongest architectural interpretation of the triad is therefore not \"SIEM + XDR + SOAR = SOC\" but:",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "code",
+     "lang": "text",
+     "lines": [
+      "Trusted telemetry + semantic context + behavioral detection",
+      "  + governed decisioning + verified enforcement + continuous assurance",
+      "  = resilient SOC"
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "This distinction matters because modern platforms increasingly blur traditional product boundaries. Evaluate architecture by capabilities, data flows, control ownership, evidence, reliability, and measurable outcomes — not by whether a vendor labels a feature \"SIEM,\" \"XDR,\" or \"SOAR.\" The resulting design is a security decision fabric capable of operating across heterogeneous infrastructure while retaining the principles of least privilege, explainability, resilience, human oversight, and continuous engineering.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "SIEM provides breadth and memory. XDR provides integrated behavioral understanding. SOAR provides coordinated action. But none of these capabilities is sufficient independently. The ultimate objective is not maximum ingestion, maximum alerts, or maximum automation. It is ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "maximum trustworthy security decision velocity per unit of operational and financial cost",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — the engineering north star for a modern SOC.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "heading",
+     "level": 2,
+     "text": "12.7 End-of-Module Checklist"
+    },
+    {
+     "kind": "bullets",
+     "items": [
+      [
+       {
+        "text": "You can produce the six-dimension scorecard from real case and pipeline data.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can locate your organization on the maturity model and name the Phase that moves it forward.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can recite the anti-pattern table and the discipline each violates.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ],
+      [
+       {
+        "text": "You can state the north star and explain each of its words.",
+        "bold": false,
+        "italic": false,
+        "code": false
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glossary",
+   "title": "Glossary",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Activity ID / Class UID (OCSF)",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Numeric identifiers in the Open Cybersecurity Schema Framework that pin an event to a category (e.g., IAM activities) and class (e.g., Authentication).",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Alert flooding",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Deliberate or accidental emission of high volumes of low-value events designed or destined to overwhelm triage; defended with quotas, aggregation, circuit breakers, and tiered lanes.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "ATT&CK (MITRE)",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — A knowledge base of adversary tactics and techniques used as a common language for detection planning, coverage mapping, and adversary emulation.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Atomic test",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — A small, self-contained adversary-emulation test (as packaged by the Atomic Red Team framework) that validates detection of one technique.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Backpressure",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Signaling from a downstream component under load that propagates upstream so producers slow or spool instead of losing data silently.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Blast radius (B0–B4)",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Response-action scope categories from single low-value entity (B0) to enterprise-wide control (B4), used to determine required authorization.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Case",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — The structured investigation record (ID, severity, confidence, entities, indicators, timeline, evidence, actions, approvals, state, lessons).",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Collection contract",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — The per-source specification of ownership, transport, rate, required fields, time sync, integrity, retention, criticality, failure alerting, backpressure, and privacy.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Confidence",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — How likely a finding represents the suspected behavior; deliberately separated from severity and priority.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Control & Enforcement plane",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — The sixth plane that executes what SOAR requests (isolate, revoke, block) and reports resulting observed state.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Correlation rule",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — A detection that relates multiple events (counts, value counts, temporal or ordered-temporal relationships) rather than matching a single event.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Decision provenance",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — The stored record of a decision: inputs, scores, policy and playbook versions, action, authorization, control result, verification, timestamp.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Detection debt",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — The accumulated cost of stale, duplicated, unowned, or untested detections; tracked in a register with owner, risk, age, and action.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Detection efficacy",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Confirmed true positives divided by total detection-triggered cases.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "EDR",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Endpoint Detection and Response: process trees, command lines, file activity, persistence; endpoint isolation and response.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Entity-centric detection",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Correlating signals around entities (user, device, IP, cloud account, workload) instead of isolated alerts, enabling entity risk scoring.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Event time vs processing time",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — When behavior happened vs when the pipeline observed it; behavioral windows must use event time with bounded lateness.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Evidence chain",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Technique → strategy → analytic → data component → telemetry → parser → detection → test event → finding → verified response path.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "FOSS",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Free and Open-Source Software; the mandate for every tool, font, and pipeline in this project.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Human-in-the-loop",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Safety pattern where automation prepares and proposes, humans authorize high-impact actions.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Idempotency",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — The property that repeating an action (same stable key) produces the same result as applying it once; enforced via action ledgers and state verification.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "MTTD / MTTA / MTTR",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Mean Time to Detect / Acknowledge / Respond: the response-efficiency triad measured from case and pipeline records.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "NDR",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Network Detection and Response: connection metadata, DNS, protocol behavior; lateral movement and beaconing analytics.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "OCSF",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Open Cybersecurity Schema Framework: an extensible, vendor-agnostic security-event schema used as the semantic layer for normalization.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Observed state",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — What the control plane reports is actually true, as opposed to desired state (policy) and requested state (API call accepted).",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Playbook",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — A versioned, tested response workflow modeled as a state machine with preconditions, authorization, blast radius, rollback, verification, timeout, and escalation.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Purple team",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — The closed collaboration where adversary emulation generates telemetry that proves (or improves) detections and response.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Risk scoring (entity)",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Decay-weighted, deduplicated, explainable aggregation of signals about an entity, multiplied by context (asset criticality, privilege).",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Schema drift",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Any unreviewed change in field presence, type, enum, structure, cardinality, or value shape; a first-class data-quality event.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Security decision fabric",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — The extension of the triad with four properties — Observable, Contextual, Decidable, Actuable — operating across heterogeneous infrastructure.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Sigma",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — The open YAML rule format for portable detections, separating threat logic from backend implementation.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "SIEM",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Security Information and Event Management: the broad data and analytical backbone — collection, normalization, search, correlation, retention.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "SOAR",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Security Orchestration, Automation and Response: the decision-and-action layer for consistent, governed response.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Synthetic security monitoring",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Controlled test transactions (fake anomalies) validating the complete detection-to-response chain on a schedule.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Triad",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — SIEM + XDR + SOAR treated as one feedback system, not three products.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "XDR",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Extended Detection and Response: coordinated cross-domain detection, grouping, entity-centric investigation, and integrated response.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Zero-trust for SOAR",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " — Never trusting the alert alone: validating authenticity, confidence, target state, authorization, and action safety for every high-impact action.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "about-the-author",
+   "title": "About the Author",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Sean Wong is an Enterprise Architect, AI-Native Full-Stack Developer, and ACTA-certified Technical Trainer based in Singapore. He works at the intersection of agentic AI engineering and cybersecurity operations, designing secure, AI-augmented systems for high-stakes environments. Through training in Singapore and regulated industries, he helps engineers and technical leaders move from experimental AI pilots to resilient production systems.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "This masterclass is the curriculum form of that work: an architecture-first view of the SIEM–XDR–SOAR triad, taught through a runnable, FOSS reference application so that every claim in the text can be exercised, tested, and broken safely in a browser.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

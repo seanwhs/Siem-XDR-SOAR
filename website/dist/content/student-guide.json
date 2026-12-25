@@ -1,0 +1,812 @@
+{
+ "doc": "student-guide",
+ "chapters": [
+  {
+   "id": "before-you-start-prep-checklist",
+   "title": "Before You Start — Prep Checklist",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Complete this checklist before the first session; it takes about 45 minutes and prevents 90% of workshop friction.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "#",
+       "Prep item",
+       "Why it matters",
+       "Done"
+      ],
+      [
+       "1",
+       "Install Node.js 22 LTS and verify `node --version`",
+       "TriadLab and the portal run on it",
+       "☐"
+      ],
+      [
+       "2",
+       "Clone/download the masterclass repository",
+       "Books, labs, and app ship together",
+       "☐"
+      ],
+      [
+       "3",
+       "`cd app && npm install && npm test` → 27 passed",
+       "Proves your environment before day one",
+       "☐"
+      ],
+      [
+       "4",
+       "`npm run dev` and open TriadLab in a browser",
+       "Familiarize yourself with the console",
+       "☐"
+      ],
+      [
+       "5",
+       "Read Main Book Module 1",
+       "The workshop assumes the triad mindset",
+       "☐"
+      ],
+      [
+       "6",
+       "Print (or open) the Companion Workbook",
+       "Labs are the graded artifact",
+       "☐"
+      ],
+      [
+       "7",
+       "Bring one real (sanitized) story: an alert that burned your team",
+       "Discussion material for M1 and M8",
+       "☐"
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "You do not need: any vendor product, a cloud account, or prior SOC tool experience. Everything runs client-side, offline, on synthetic data.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how-the-course-fits-together",
+   "title": "How the Course Fits Together",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Main Book",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " is your reference: twelve modules, each opening with a Four-Question box (What / Why / When / How), with Key Concept and Pitfall boxes marking what to remember and what to avoid. The ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "slide deck",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " is the classroom spine. The ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Companion Workbook",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " is where you spend most of your time: twelve labs, three architecture worksheets, and an answer key you should attempt before reading. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "TriadLab",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " is the practice range — every fault the book describes (schema drift, casing drift, alert floods, the 202 trap) is a runnable scenario in the simulator.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The three rigor modes from the book map to how you use the course: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Applied",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " if you are here to build (follow the labs), ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Analytical",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " if you are here to design (read the reasoning boxes), ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Deep-Dive",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " if you are here to review architecture (formal boxes and the tutorial series).",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "module-summaries-and-note-taking-prompts",
+   "title": "Module Summaries and Note-Taking Prompts",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "M1 — The Triad Mindset.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Five planes, one feedback loop, eight questions a mature SOC must answer. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Prompt:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " draw the loop for your organization; mark which planes are unowned. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Self-check:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " you can name each pillar's primary question.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "M2 — Telemetry & Collection Contracts.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Collection is a control; every source gets a contract; visibility loss is a security event. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Prompt:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " list your Tier-1 sources and their SLOs. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Self-check:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " you can name six telemetry-health detections.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "M3 — Data Plane, OCSF & Data Quality.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Raw-plus-normalized; layered schema strategy; completeness SLOs catch what parser errors miss. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Prompt:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " map three vendor fields to canonical names. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Self-check:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " you can explain why schema drift stays green.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "M4 — SIEM in Practice.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " The pipeline is the product; frame→query→pivot→timeline→capture; event time ≠ processing time. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Prompt:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " which dashboard tile answers a real question? ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Self-check:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " you can run the five workflow steps.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "M5 — Detection Engineering & Sigma.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Rules are software: metadata, tests, shadow→canary→production. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Prompt:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " write one rule's falsepositives from memory. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Self-check:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " you can define a regression corpus.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "M6 — ATT&CK Coverage & Purple Team.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Evidence chains over checkboxes; atomic tests prove the chain. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Prompt:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " pick a technique; name its weakest link. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Self-check:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " you can state the full chain.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "M7 — XDR Correlation & Entity Risk.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Weak signals → narrative; entity-centric scoring with decay and dedupe. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Prompt:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " narrate a multi-stage attack you have seen. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Self-check:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " you can explain score contributions.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "M8 — Case Management & Evidence.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Fourteen fields, timeline-first, reversible-first flows, hash-verified evidence. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Prompt:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " which case fields would your last incident fail to fill? ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Self-check:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " you can separate severity from confidence.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "M9 — SOAR Safety & Idempotency.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Maturity ladder; human-in-the-loop; idempotency keys; connector discipline. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Prompt:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " classify your current automation level honestly. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Self-check:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " you can design one idempotency key.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "M10 — State Machines & Policy-as-Code.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Desired/requested/observed state; classes A–D; blast radius B0–B4; decision provenance. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Prompt:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " which of your actions is Class D? ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Self-check:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " you can author one policy rule.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "M11 — Resilience & Security of the Stack.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Degradation states; flooding defenses; safety budgets; platform SRE. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Prompt:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " when did you last test a failure mode? ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Self-check:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " you can write a playbook's safety budget.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "M12 — Metrics, Maturity & the Decision Fabric.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Scorecard of six dimensions; maturity levels 1–5; anti-patterns; the north star. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Prompt:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " score your SOC on visibility only. ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Self-check:",
+       "bold": false,
+       "italic": true,
+       "code": false
+      },
+      {
+       "text": " you can recite two anti-patterns and the disciplines they violate.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lab-instructions-the-short-version",
+   "title": "Lab Instructions — The Short Version",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Full instructions, worksheets, and rubrics are in the Companion Workbook; this is the shape of every lab: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "Objective → Prerequisites badge → Setup (TriadLab scenario) → Tasks → Self-check questions → Rubric.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": " Work in pairs where the lab says so; record everything in the worksheet tables; attempt self-checks before opening the Answer Key. If a demo in class used a fault scenario, rerun it yourself afterwards — reproducing a trap on your own is the point.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "self-assessment-checkpoints",
+   "title": "Self-Assessment Checkpoints",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Checkpoint A (after M4): you can walk a simulated incident from raw event to captured case without the facilitator. Checkpoint B (after M8): your Lab 8 case has all fourteen fields and two written rejection reasons. Checkpoint C (after M10): your policy rule fired, gated, and denied at the right moments in Lab 10's break test. Checkpoint D (capstone): your scorecard and maturity finding survive one random evidence-chain walk.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glossary-starter-ten",
+   "title": "Glossary (Starter Ten)",
+   "blocks": [
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "The full glossary is in the Main Book; these ten unlock the first two days: ",
+       "bold": false,
+       "italic": false,
+       "code": false
+      },
+      {
+       "text": "SIEM, XDR, SOAR, collection contract, OCSF, schema drift, correlation rule, idempotency, blast radius, decision provenance.",
+       "bold": true,
+       "italic": false,
+       "code": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "post-course-action-plan-first-30-days",
+   "title": "Post-Course Action Plan (First 30 Days)",
+   "blocks": [
+    {
+     "kind": "table",
+     "rows": [
+      [
+       "Week",
+       "Action",
+       "Deliverable"
+      ],
+      [
+       "1",
+       "Write two collection contracts (Worksheet A) for your real Tier-1 sources",
+       "Contracts with owners"
+      ],
+      [
+       "2",
+       "Turn Lab 3's golden-event exercise into CI tests for one parser",
+       "A failing-then-passing test"
+      ],
+      [
+       "3",
+       "Score your detection catalog: tagged vs verified coverage",
+       "The delta, in a memo"
+      ],
+      [
+       "4",
+       "Draft one playbook safety envelope (Worksheet C) with idempotency keys",
+       "Reviewable playbook design"
+      ]
+     ]
+    },
+    {
+     "kind": "para",
+     "runs": [
+      {
+       "text": "Track progress against the north star: fewer minutes to detect, fewer minutes to respond, more decisions you can explain — per unit of cost.",
+       "bold": false,
+       "italic": false,
+       "code": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
